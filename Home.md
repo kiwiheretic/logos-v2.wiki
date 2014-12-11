@@ -12,6 +12,13 @@ First of all I made a dumb mistake with putting my own email credentials in logo
 I have since changed my email password.  You will need to add a valid email account, email host and 
 password before registration via email verification will work.  Other than that the account you created when you first ran "python manage.py syncdb" should work for your initial sign in.
 
+## Starting the Bot ##
+
+Use something like the following to run the bot from the project directory:
+```
+$ python manage.py run_biblebot -s irc.server.net -n Logos --engine-room='#mybotcontrol' -P password
+```
+
 ## Database Description ##
 
 The various databases is stored in the folder sqlite-databases/.
@@ -64,6 +71,8 @@ def my_fancy_view(request):
 See the [Django documenation](https://docs.djangoproject.com/en/1.7/#the-view-layer) for more details on writing view functions..
 
 ## How to write plugins for the IRC bot ##
+
+Use the [test plugin](https://github.com/kiwiheretic/logos-v2/blob/master/bot/plugins/_test.py) as a template.  You will need to remove the leading underscore, in the file name, in order for it to be loaded during bot startup.
 
 To be written ...
 
