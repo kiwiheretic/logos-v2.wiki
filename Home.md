@@ -2,15 +2,14 @@ Welcome to the logos-v2 wiki!
 
 Cool I have a wiki :)
 
-I think I will add any development notes here about how to use and extend this bot.
+This is where I add any development notes.  Such information such as how to use and extend this bot can be found here.  Note that any relevant documentation is hyper linked into this document and should be used to supplement content in this wiki.
 
 This wiki is a work in progress but I guess that's the definition of a wiki anyway.
 
 ## Configuration ##
 
 First of all I made a dumb mistake with putting my own email credentials in logos/settings.py.  
-I have since changed my email password.  You will need to add a valid email account, email host and 
-password before registration via email verification will work.  Other than that the account you created when you first ran "python manage.py syncdb" should work for your initial sign in.
+I have since changed my email password.  You will need to [add a valid email account, email host and  password](https://docs.djangoproject.com/en/1.7/topics/email/) before [registration](http://django-registration-redux.readthedocs.org/en/latest/) via email verification will work.  Other than that the account you created when you first ran "python manage.py syncdb" should work for your initial sign in.
 
 ## Starting the Bot ##
 
@@ -18,6 +17,14 @@ Use something like the following to run the bot from the project directory:
 ```
 $ python manage.py run_biblebot -s irc.server.net -n Logos --engine-room='#mybotcontrol' -P password
 ```
+
+## Starting a development webserver ##
+
+Generally I use something like the following:
+```
+$ python manage.py runserver
+```
+See the [Django documentation](https://docs.djangoproject.com/en/1.7/ref/django-admin/#runserver-port-or-address-port) for details.
 
 ## Database Description ##
 
