@@ -4,8 +4,14 @@ Cool I have a wiki :)
 
 I think I will add any development notes here about how to use and extend this bot.
 
+This wiki is a work in progress but I guess that's the definition of a wiki anyway.
+
 ## Configuration ##
 
 First of all I made a dumb mistake with putting my own email credentials in logos/settings.py.  
 I have since changed my email password.  You will need to add a valid email account, email host and 
 password before registration via email verification will work.  Other than that the account you created when you first ran "python manage.py syncdb" should work for your initial sign in.
+
+## Deployment ##
+
+For now see the [official Django documentation on how to deploy to Nginx and other webservers](https://docs.djangoproject.com/en/1.7/howto/deployment/).
