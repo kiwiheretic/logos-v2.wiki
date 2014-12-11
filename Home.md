@@ -12,6 +12,19 @@ First of all I made a dumb mistake with putting my own email credentials in logo
 I have since changed my email password.  You will need to add a valid email account, email host and 
 password before registration via email verification will work.  Other than that the account you created when you first ran "python manage.py syncdb" should work for your initial sign in.
 
+## Database Description ##
+
+The various databases is stored in the folder sqlite-databases/.
+
+* default.sqlite3.db
+  *  The default django database for storing user session data and other standard django tables.
+* bible.sqlite3.db
+  *  Contains the actual imported bible translations and generated concordance tables.
+* settings.sqlite3.db
+  *  Contains the IRC room settings and mIRC colour settings for verse display.
+
+More to come ...
+
 ## Adding Extra Pages to Website ##
 
 The web page side of it is very experimental and subject to change and rewriting.  Currently page links are added to the [Navigation template](https://github.com/kiwiheretic/logos-v2/blob/master/templates/base_nav.html#L26).  Just add your new link to the list and it will show up as a new tab on the website.  Add your url to [urls.py](https://github.com/kiwiheretic/logos-v2/blob/master/logos/urls.py).  Nothing special about this and this is fully explained in the [urls.py django documentation](https://docs.djangoproject.com/en/1.7/topics/http/urls/).  Simply create your own view function and render your own template.  Pretty straightforward really.
@@ -48,7 +61,11 @@ def my_fancy_view(request):
     return render(request, 'logos/my_fancy_template.html', context)
 ```
 
-See the [Django documenation](https://docs.djangoproject.com/en/1.7/#the-view-layer) for more details.
+See the [Django documenation](https://docs.djangoproject.com/en/1.7/#the-view-layer) for more details on writing view functions..
+
+## How to write plugins for the IRC bot ##
+
+To be written ...
 
 ## Deployment ##
 
