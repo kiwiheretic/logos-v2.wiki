@@ -89,6 +89,7 @@ For now see the [official Django documentation on how to deploy to Nginx and oth
 
 ## To Do (Roadmap?) ##
 
+* Add wildcard searches to concordance search functionality.  (ie: weep* which will matching weeps, weeping also).
 * Write a web page to perform bot functions (like join, part rooms)
 * Write room management IRC bot plugin
 * Rewrite the [internal web server](https://github.com/kiwiheretic/logos-v2/blob/master/bot/simple_webserver.py) to be more django-like and use the [django template system](https://docs.djangoproject.com/en/1.7/#the-template-layer).
