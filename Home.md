@@ -86,3 +86,13 @@ To be written ...
 ## Deployment ##
 
 For now see the [official Django documentation on how to deploy to Nginx and other webservers](https://docs.djangoproject.com/en/1.7/howto/deployment/).
+
+## To Do (Roadmap?) ##
+
+* Write a web page to perform bot functions (like join, part rooms)
+* Write room management IRC bot plugin
+* Rewrite the [internal web server](https://github.com/kiwiheretic/logos-v2/blob/master/bot/simple_webserver.py) to be more django-like and use the [django template system](https://docs.djangoproject.com/en/1.7/#the-template-layer).
+* Enable the internal web server to support plugins (similar to the IRC module).
+* Design a web page for easy web scraping addon creation using a web wizard.
+* Look at making the bot compatible with [supybot, limnoria and/or gribble](http://irc-wiki.org/Supybot) plugins.
+* Be the first IRC bot to land on the moon ;)
