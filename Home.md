@@ -90,6 +90,7 @@ For now see the [official Django documentation on how to deploy to Nginx and oth
 ## To Do (Roadmap?) ##
 
 * Add wildcard searches to concordance search functionality.  (ie: weep* which will matching weeps, weeping also).  **Being tested in Version 0.91**
+* Look at what's involved in making the blocking database calls asynchronous within Twisted.  I need to check to see if the django ORM can be used in a thread safe manner and therefore relegated to a separate thread.  (Rather complicated and involved I suspect for the sake of purity.)
 * Write a web page to perform bot functions (like join, part rooms)
 * Write room management IRC bot plugin
 * Rewrite the [internal web server](https://github.com/kiwiheretic/logos-v2/blob/master/bot/simple_webserver.py) to be more django-like and use the [django template system](https://docs.djangoproject.com/en/1.7/#the-template-layer).
