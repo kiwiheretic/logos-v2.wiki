@@ -12,11 +12,22 @@ You will need to [add a valid email account, email host and  password](https://d
 
 Alternatively you can use the credentials you created when you first ran "python manage.py syncdb" which should work for your sign in.
 
+Be sure to install all python import dependencies with the following:
+```
+$ pip install -r requirements.txt
+```
+I prefer to do this within a virtual environment.
+
 ## Starting the Bot ##
 
 Use something like the following to run the bot from the project directory:
 ```
 $ python manage.py run_biblebot -s irc.server.net -n Logos --engine-room='#mybotcontrol' -P password
+```
+
+To see all options type the following:
+```
+$ python manage.py run_biblebot --help
 ```
 
 ## Starting a development webserver ##
