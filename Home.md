@@ -8,8 +8,9 @@ This wiki is a work in progress but I guess that's the definition of a wiki anyw
 
 ## Configuration ##
 
-First of all I made a dumb mistake with putting my own email credentials in logos/settings.py.  
-I have since changed my email password.  You will need to [add a valid email account, email host and  password](https://docs.djangoproject.com/en/1.7/topics/email/) before [registration](http://django-registration-redux.readthedocs.org/en/latest/) via email verification will work.  Other than that the account you created when you first ran "python manage.py syncdb" should work for your initial sign in.
+You will need to [add a valid email account, email host and  password](https://docs.djangoproject.com/en/1.7/topics/email/) before [registration](http://django-registration-redux.readthedocs.org/en/latest/) via email verification will work.  Use the logos/email_settings-dist.py file and copy it to logos/email_settings.py with your email host changes and email credentials. This will enable email registration to work on the website.  
+
+Alternatively you can use the credentials you created when you first ran "python manage.py syncdb" which should work for your sign in.
 
 ## Starting the Bot ##
 
