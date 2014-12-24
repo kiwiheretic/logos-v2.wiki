@@ -101,12 +101,13 @@ For now see the [official Django documentation on how to deploy to Nginx and oth
 
 ## To Do (Roadmap?) ##
 
-* Add wildcard searches to concordance search functionality.  (ie: weep* which will matching weeps, weeping also).  **Being tested in Version 0.91**
+* Design a way of keeping plugin commands from clobbering one another or one plugin from hiding commands from another plugin with a command having the same regex.
 * Look at what's involved in making the blocking database calls asynchronous within Twisted.  I need to check to see if the django ORM can be used in a thread safe manner and therefore relegated to a separate thread.  (Rather complicated and involved I suspect for the sake of purity.)
 * Write a web page to perform bot functions (like join, part rooms)
 * Write room management IRC bot plugin
 * Rewrite the [internal web server](https://github.com/kiwiheretic/logos-v2/blob/master/bot/simple_webserver.py) to be more django-like and use the [django template system](https://docs.djangoproject.com/en/1.7/#the-template-layer).
-* Enable the internal web server to support plugins (similar to the IRC module).
+* Make the plugin system more modular.  Preferably each should be in its own folder within the plugin folder.
+* Add a web page configuration capability to each plugin.
 * Design a web page for easy web scraping addon creation using a web wizard.
-* Look at making the bot compatible with [supybot, limnoria and/or gribble](http://irc-wiki.org/Supybot) plugins.
+* Look at making the bot compatible with supybot plugins (if feasible).
 * Be the first IRC bot to land on the moon ;)
