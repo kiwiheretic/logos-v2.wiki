@@ -47,6 +47,22 @@ The various databases is stored in the folder sqlite-databases/.
 * settings.sqlite3.db
   *  Contains the IRC room settings and mIRC colour settings for verse display.
 
+#### Fixing Malformed Database Error ####
+
+I have seen this happen a few times.  The fix is to export the data out of the database and reimport it using sqlite3 command line utility ...
+
+```
+$ sqlite3 bibles.sqlite3.db
+.output sql.txt
+.dump
+.quit
+$ sqlite3 new.sqlite3.db
+.read sql.txt
+.quit
+$ rm bibles.sqlite3.db
+$ mv new.sqlite3.db bibles.sqlite3.db
+```
+
 More to come ...
 
 ## Adding Extra Pages to Website ##
