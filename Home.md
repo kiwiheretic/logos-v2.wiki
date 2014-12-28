@@ -1,7 +1,5 @@
 Welcome to the logos-v2 wiki!
 
-Cool I have a wiki :)
-
 This is where I add any development notes.  Such information such as how to use and extend this bot can be found here.  Note that any relevant documentation is hyper linked into this document and should be used to supplement content in this wiki.
 
 This wiki is a work in progress but I guess that's the definition of a wiki anyway.
@@ -20,7 +18,7 @@ I prefer to do this within a virtual environment.
 
 ## Starting the Bot ##
 
-Use something like the following to run the bot from the project directory:
+The minimal command line configuration to start the bot would look like the following: 
 ```
 $ python manage.py run_biblebot -s irc.server.net -n Logos --engine-room='#mybotcontrol' -P password
 ```
@@ -142,6 +140,7 @@ kiwiheretic (at) myself (dot) com
 
 ## To Do (Roadmap?) ##
 
+* Add mIRC colours to bible verses configurable from web interface (in progress)
 * Design a way of keeping plugin commands from clobbering one another or one plugin from hiding commands from another plugin with a command having the same regex.
 * Look at what's involved in making the blocking database calls asynchronous within Twisted.  I need to check to see if the django ORM can be used in a thread safe manner and therefore relegated to a separate thread.  (Rather complicated and involved I suspect for the sake of purity.)
 * Write a web page to perform bot functions (like join, part rooms)
