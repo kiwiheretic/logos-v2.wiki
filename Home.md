@@ -99,6 +99,47 @@ To be written ...
 
 For now see the [official Django documentation on how to deploy to Nginx and other webservers](https://docs.djangoproject.com/en/1.7/howto/deployment/).
 
+### Dependencies ###
+
+Currently ...
+  * Twisted 14.0
+  * Django 1.7
+  * Python 2.7
+  * django-registration-redux 1.1
+  * psutil 2.1.3
+  * zope.interface 4.1.1
+
+See the [requirements.txt](https://github.com/kiwiheretic/logos-v2/blob/master/requirements.txt) file in the source tree for most up to date information.
+
+### Database configuration ###
+
+Very little.  Uses sqlite3.
+
+### How to run tests ###
+
+Ummm .... still trying to figure out what constitutes a good test given the unpredictability and potential laggyness of IRC servers in general.
+
+### Deployment instructions ###
+
+As above
+
+### Contribution guidelines ###
+
+To be written ...
+
+### Writing tests ###
+
+Open to suggestions
+
+### Code review ###
+
+To be written ...
+### Who do I talk to? ###
+
+* Repo owner or admin
+
+kiwiheretic (at) myself (dot) com
+
 ## To Do (Roadmap?) ##
 
 * Design a way of keeping plugin commands from clobbering one another or one plugin from hiding commands from another plugin with a command having the same regex.
