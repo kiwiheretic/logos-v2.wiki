@@ -63,7 +63,14 @@ $ rm bibles.sqlite3.db
 $ mv new.sqlite3.db bibles.sqlite3.db
 ```
 
-More to come ...
+#### Backing up Sqlite3 database #####
+
+Just copying the file often results in corruption and error above.
+
+This [sqlite3 backup advice](http://stackoverflow.com/questions/25675314/how-to-backup-sqlite-database) seems to be the best so far.
+
+
+_More to come ..._
 
 ## Adding Extra Pages to Website ##
 
