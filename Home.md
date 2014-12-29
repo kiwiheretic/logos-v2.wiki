@@ -47,9 +47,18 @@ The various databases is stored in the folder sqlite-databases/.
 * settings.sqlite3.db
   *  Contains the IRC room settings and mIRC colour settings for verse display.
 
-#### Fixing Malformed Database Error ####
+**Fixing Malformed Database Error**
 
-Sometimes you see the error _django.db.utils.DatabaseError: database disk image is malformed_.  I have seen this happen a few times.  The fix is to export the data out of the database and reimport it using sqlite3 command line utility ...
+
+
+Sometimes you see the error _django.db.utils.DatabaseError: database disk image is malformed_.  Sometimes it occurs after running an integrity check though the command line.
+```
+$ sqlite3 bibles.sqlite3.db
+sqlite3> pragma integrity_check;
+... errors ...
+```
+
+I have seen this happen a few times.  The fix is to export the data out of the database and reimport it using sqlite3 command line utility ...
 
 ```
 $ sqlite3 bibles.sqlite3.db
