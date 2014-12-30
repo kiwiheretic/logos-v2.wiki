@@ -47,9 +47,20 @@ The various databases is stored in the folder sqlite-databases/.
 * settings.sqlite3.db
   *  Contains the IRC room settings and mIRC colour settings for verse display.
 
+The data model for the bibles.sqlite3.db database is as follows:
+
+![Data Model of Logos](https://raw.githubusercontent.com/kiwiheretic/logos-v2/master/docs/images/LogosDM.png)
+
+(The arrows indicate the "one" part of the "one to many" relationship).
+
+* BibleTranslations - contains the short abbreviations for choosing a bible translation from the command line.  (eg:  !kjv john 3:!6)
+* BibleBooks - contains the abbreviations for book lookups.  (eg: !jdg 1:1 to lookup Judges chapter 1 verse 1)
+* BibleVerses - contains actual text of the bible verse
+* BibleConcordance - contains an index for (almost) every word in the verse text back to translation, book, chapter and verse.
+
+You can see the individual fields of each model from the [models.py source](https://github.com/kiwiheretic/logos-v2/blob/master/logos/models.py).
+
 **Fixing Malformed Database Error**
-
-
 
 Sometimes you see the error _django.db.utils.DatabaseError: database disk image is malformed_.  Sometimes it occurs after running an integrity check though the command line.
 ```
