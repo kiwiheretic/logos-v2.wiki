@@ -51,7 +51,7 @@ The data model for the bibles.sqlite3.db database is as follows:
 
 ![Data Model of Logos](https://raw.githubusercontent.com/kiwiheretic/logos-v2/master/docs/images/LogosDM.png)
 
-(The arrows indicate the "one" part of the "one to many" relationship).
+(The arrow heads indicate the "one" part of the "one to many" relationship).
 
 * BibleTranslations - contains the short abbreviations for choosing a bible translation from the command line.  (eg:  !kjv john 3:!6)
 * BibleBooks - contains the abbreviations for book lookups.  (eg: !jdg 1:1 to lookup Judges chapter 1 verse 1)
