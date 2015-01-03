@@ -14,7 +14,7 @@ def __init__(self):
 ```
 The first parameter is the regex to match for this command, the second is the callable to invoke when the regex is matched, and the third is help text that is printed when someone types !help <plugin-name>.
 
-The callable will take the regex as a parameter:
+The callable will take the regex as a parameter.  Here is an example:
 
 ```python
 def say(self, regex):
