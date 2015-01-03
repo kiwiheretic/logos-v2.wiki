@@ -22,3 +22,7 @@ def say(self, regex):
     text = regex.group('spoken_text')
     super().say(room, text)
 ```
+
+## Why the changes to Plugin? ##
+
+The current plugin structure has trouble if two separate plugins employ the same regex and so two or more plugins may try to act on the same command so therefore some disambiguation is needed.  I will try to avoid adding extra complexity to the user interface unnecessarily though.
