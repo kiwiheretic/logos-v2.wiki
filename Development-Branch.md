@@ -6,7 +6,7 @@ Here are some of the plans for a new development branch (not yet implemented).  
 
 The current plugin structure has trouble if two separate plugins employ the same regex and so two or more plugins may try to act on the same command so therefore some disambiguation is needed.  I will try to avoid adding extra complexity to the user interface unnecessarily though.
 
-Also we need to change the current practice of using blocking calls to the database (via Django ORM). The entire plugin system should run in its own thread.  This is to avoid problems that occur on other bot systems, like supybot, as [evidenced by this open issue on their bug tracking system](https://github.com/Supybot/Supybot/issues/2).
+Also we need to change the current practice of using blocking calls in the IRC driver. The entire plugin system should run in its own thread.  This is to avoid problems that occur on other bot systems, like supybot, as [evidenced by this open issue on their bug tracking system](https://github.com/Supybot/Supybot/issues/2).
  
 ## What will the changes look like to the user? ##
 
