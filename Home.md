@@ -170,7 +170,7 @@ To be written ...
 
 ### Writing tests ###
 
-Open to suggestions
+Currently looking into tests something along the lines of [this post](http://newcoder.io/~drafts/networks/part-5/) which talks about writing synchronous tests for Twisted.  Other than that I expect it will be something in line with [django testing guidelines](https://docs.djangoproject.com/en/1.6/topics/testing/) (at least as much as possible).
 
 ### Code review ###
 
