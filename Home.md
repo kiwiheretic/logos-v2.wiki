@@ -166,7 +166,9 @@ As above
 
 ### Contribution guidelines ###
 
-To be written ...
+The best way to get started it to checkout a copy of the source code and run it yourself.  You will need access to an IRC server to test it out.
+
+A "Quick Start" way of understanding this bot would be to understand Twisted IRC bots in general.  Here is a [good introduction](http://newcoder.io/~drafts/networks/part-3/) I found on the net.  Then have a look at the [official IRC Twisted documentation](http://twistedmatrix.com/documents/8.1.0/api/twisted.words.protocols.irc.IRCClient.html)
 
 ### Writing tests ###
 
