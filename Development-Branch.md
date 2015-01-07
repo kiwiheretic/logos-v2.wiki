@@ -14,7 +14,7 @@ Lets take the "!help" command.  Its likely that different plugins will have thei
 
 ## What invisible changes to plugin author will there be? ##
 
-I need to make the IRC driver non blocking.  Therefore all ORM calls should be removed from the [IRC driver](https://github.com/kiwiheretic/logos-v2/blob/master/bot/IRC.py) and be passed into Twisted's thread handling mechanism.  ~~(Question to myself: Can this be done using the [Twisted "deferred" mechanism?](http://twistedmatrix.com/documents/13.0.0/core/howto/threading.html), perhaps using [DeferToThread](http://twistedmatrix.com/documents/13.0.0/api/twisted.internet.threads.html#deferToThread)~~ Cannot use this because the reactor is already running when we decide to add callbacks or errbacks)
+I need to make the IRC driver non blocking.  (This is not a critical feature right now.  Currently only the [Django ORM](https://docs.djangoproject.com/en/1.6/#the-model-layer) blocks.)  Therefore all ORM calls should be removed from the [IRC driver](https://github.com/kiwiheretic/logos-v2/blob/master/bot/IRC.py) and be passed into Twisted's thread handling mechanism.  ~~(Question to myself: Can this be done using the [Twisted "deferred" mechanism?](http://twistedmatrix.com/documents/13.0.0/core/howto/threading.html), perhaps using [DeferToThread](http://twistedmatrix.com/documents/13.0.0/api/twisted.internet.threads.html#deferToThread)~~ Cannot use this because the reactor is already running when we decide to add callbacks or errbacks)
 
 ## What visible changes that will affect plugin authors? ##
 
