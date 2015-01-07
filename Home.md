@@ -128,7 +128,7 @@ def my_fancy_view(request):
     return render(request, 'logos/my_fancy_template.html', context)
 ```
 
-See the [Django documenation](https://docs.djangoproject.com/en/1.7/#the-view-layer) for more details on writing view functions..
+See the [Django documentation](https://docs.djangoproject.com/en/1.7/#the-view-layer) for more details on writing view functions..
 
 ## How to write plugins for the IRC bot ##
 
