@@ -170,6 +170,8 @@ The best way to get started it to checkout a copy of the source code and run it 
 
 A "Quick Start" way of understanding this bot would be to understand Twisted IRC bots in general.  Here is a [good introduction](http://newcoder.io/~drafts/networks/part-3/) I found on the net.  Then have a look at the [official IRC Twisted documentation](http://twistedmatrix.com/documents/8.1.0/api/twisted.words.protocols.irc.IRCClient.html)
 
+Any questions regarding this bot please [open an issue](https://github.com/kiwiheretic/logos-v2/issues) and I will do my best to answer it in a timely manner.
+
 ### Writing tests ###
 
 Currently looking into tests something along the lines of [this post](http://newcoder.io/~drafts/networks/part-5/) which talks about writing synchronous tests for Twisted.  Other than that I expect it will be something in line with [django testing guidelines](https://docs.djangoproject.com/en/1.6/topics/testing/) (at least as much as possible).
