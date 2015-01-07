@@ -23,7 +23,7 @@ The plugin will need to define self.commands with the list of commands that it h
 
 def __init__(self):
     self.commands = ((r"help", self.help, "Prints this help" ),
-                     (r"say (?P<room>#\w+) (?P<spoken_text>.*)", self.say, "Causes the bot to speak to room"))
+                     (r"speak (?P<room>#\w+) (?P<spoken_text>.*)", self.speak, "Causes the bot to speak to room"))
 
 ```
 The first parameter is the regex to match for this command, the second is the callable to invoke when the regex is matched, and the third is help text that is printed when someone types !help <plugin-name>.
@@ -31,8 +31,8 @@ The first parameter is the regex to match for this command, the second is the ca
 The callable will take the regex as a parameter.  Here is an example:
 
 ```python
-def say(self, regex):
+def speak(self, regex, chan, nick, **kwargs):
     room = regex.group('room')
     text = regex.group('spoken_text')
-    super().say(room, text)
+    self.say(room, text)
 ```
