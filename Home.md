@@ -187,6 +187,7 @@ kiwiheretic (at) myself (dot) com
 
 ## To Do (Roadmap?) ##
 
+* Add command line option to allow bot to use SSL for IRC connections
 * Make configurable mIRC colours for bible verses from web interface (in progress)
 * Make configurable mIRC colours for bible verses from private window in IRC
 * Make bot password settable from a protected INI file on the file system (as opposed to being a command line option).
