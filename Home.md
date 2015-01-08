@@ -132,7 +132,7 @@ See the [Django documentation](https://docs.djangoproject.com/en/1.7/#the-view-l
 
 ## How to write plugins for the IRC bot ##
 
-Use the [sample plugin](https://github.com/kiwiheretic/logos-v2/blob/master/bot/plugins/_sample_plugin.py) as a template.  You will need to remove the leading underscore, in the file name, in order for it to be loaded during bot startup.  It's loosely based on the [twisted documentation for IRC](http://twistedmatrix.com/documents/8.1.0/api/twisted.words.protocols.irc.IRCClient.html).
+Use the [sample plugin](https://github.com/kiwiheretic/logos-v2/blob/master/bot/plugins/sample_plugin.py) as a template.  You will need to remove the leading underscore, in the file name, in order for it to be loaded during bot startup.  It's loosely based on the [twisted documentation for IRC](http://twistedmatrix.com/documents/8.1.0/api/twisted.words.protocols.irc.IRCClient.html).
 
 To be written ...
 
