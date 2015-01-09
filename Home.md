@@ -130,12 +130,6 @@ def my_fancy_view(request):
 
 See the [Django documentation](https://docs.djangoproject.com/en/1.7/#the-view-layer) for more details on writing view functions..
 
-## How to write plugins for the IRC bot ##
-
-Use the [sample plugin](https://github.com/kiwiheretic/logos-v2/blob/master/bot/plugins/sample_plugin.py) as a template.  You will need to remove the leading underscore, in the file name, in order for it to be loaded during bot startup.  It's loosely based on the [twisted documentation for IRC](http://twistedmatrix.com/documents/8.1.0/api/twisted.words.protocols.irc.IRCClient.html).
-
-To be written ...
-
 ## Deployment ##
 
 For now see the [official Django documentation on how to deploy to Nginx and other webservers](https://docs.djangoproject.com/en/1.7/howto/deployment/).
@@ -172,7 +166,9 @@ A "Quick Start" way of understanding this bot would be to understand Twisted IRC
 
 Any questions regarding this bot please [open an issue](https://github.com/kiwiheretic/logos-v2/issues) and I will do my best to answer it in a timely manner.
 
-### Writing Plugins ###
+## How to write plugins for the IRC bot ##
+
+Use the [sample plugin](https://github.com/kiwiheretic/logos-v2/blob/master/bot/plugins/sample_plugin.py) as a template.  It's loosely based on the [twisted documentation for IRC](http://twistedmatrix.com/documents/8.1.0/api/twisted.words.protocols.irc.IRCClient.html).
 
 The current plugin structure has been designed so that if two separate plugins employ the same regex that
 this is detected.  If this happens some disambiguation will be needed.  Lets take the "!help" command.  Its likely that different plugins will have their own help message.  In this case you may need to type "!bible help", "!bot help" or maybe even "!twitter help" for different plugin help messages.  Commands, that don't belong to multiple plugins, may continue to be invoked without the prefix of the plugin identifier.  In the example below the plugin defines an identifier as "my_plugin" so to invoke its help one would type "!my_plugin help".
