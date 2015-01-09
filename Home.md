@@ -1,8 +1,16 @@
 Welcome to the logos-v2 wiki!
 
+## Preamble ##
+
 This is where I add any development notes.  Such information such as how to use and extend this bot can be found here.  Note that any relevant documentation is hyper linked into this document and should be used to supplement content in this wiki.
 
-This wiki is a work in progress but I guess that's the definition of a wiki anyway.
+The original purpose of this project was to build a viable alternative to the CancelBot biblebot plugin but without its reliance on XChat.  Since then it has become more modular and the bible bot is simply one of its plugins.  In fact now it is a useful starting point for any IRC bot project without the steep learning curve of Supybot or Limnoria.
+
+Note that whilst this project also includes the beginnings of a web project that this is completely optional.  All configuration can be performed (at least currently) from either the command line or from commands issued to the bot from IRC.
+
+## Design Philosophy ##
+
+The design philosophy pretty much adopts Twisted philosophy for event driven programming and Django for ORM (Object Relational Mapping) and database management.  To this end there has been a minimum reliance on threading and expected that if needed, say by plugin authors, that they will use the Twisted threading features themselves to achieve this.
 
 ## Configuration ##
 
