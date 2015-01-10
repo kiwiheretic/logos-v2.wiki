@@ -10,9 +10,9 @@ Note that whilst this project also includes the beginnings of a web project that
 
 ## Design Philosophy ##
 
-The design philosophy is basically "keep it simple and straightforward".  Does the world really need another monster bot like Supybot or Limnoria built on custom frameworks.  Whilst I acknowledge that there are sometimes valid reasons to "reinvent the wheel" this project tries not to do it gratuitously.
+The design philosophy is basically "keep it simple and straightforward".  Does the world really need another monster bot like Supybot or Limnoria built on custom frameworks?  Whilst I acknowledge that there are sometimes valid reasons to "reinvent the wheel" this project tries not to do it gratuitously.
 
-Other than that the design philosophy pretty much adopts Twisted philosophy for event driven programming and Django for ORM (Object Relational Mapping) and database management.  Their philosophies seem to be "tried and true" and so I decided I didn't need to make all my own mistakes trying to find out what might or should work and scale reasonably well.  To this end there has been a minimum reliance on adding threading (which would only way complicate things).  However if plugin authors want to use threading then the Twisted threading features are available to them in order to achieve this.
+Other than that the design philosophy pretty much adopts Twisted philosophy for event driven programming and Django for ORM (Object Relational Mapping) and database management.  Their philosophies seem to be "tried and true" and so I decided I didn't need to make all my own mistakes trying to figure out how to achieve the work they have already accomplished.  In accordance with this there has been no attempt at adding threading (which would only way complicate things).  However if plugin authors want to use threading, and feel their plugin needs it to,  say, work around some blocking problem, then the Twisted threading features are available to them.
 
 ## Configuration ##
 
