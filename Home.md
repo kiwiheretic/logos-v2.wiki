@@ -2,11 +2,11 @@ Welcome to the logos-v2 wiki!
 
 ## Preamble ##
 
-This is where I add any development notes.  Such information such as how to use and extend this bot can be found here.  Note that any relevant documentation is hyper linked into this document and should be used to supplement content in this wiki.
+This is where I add any development notes.  Such information such as how to use and extend this bot can be found here.  Note that any relevant documentation, that is available elsewhere, is hyper-linked into this document and should be used to supplement content in this wiki.
 
 The original purpose of this project was to build a viable alternative to the CancelBot biblebot plugin but without its reliance on XChat.  Since then it has become more modular and the bible bot is simply one of its plugins.  In fact now it is a useful starting point for any IRC bot project without the steep learning curve of Supybot or Limnoria.
 
-Note that whilst this project also includes the beginnings of a web project that this is completely optional.  All configuration can be performed (at least currently) from either the command line or from commands issued to the bot from IRC.
+Note that whilst this project also includes the beginnings of a web project that this is completely optional.  All configuration can be performed from either the command line or from commands issued to the bot from a connected IRC network.
 
 ## Design Philosophy ##
 
