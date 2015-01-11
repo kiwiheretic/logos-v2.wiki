@@ -173,6 +173,7 @@ kiwiheretic (at) myself (dot) com
 ## To Do (Roadmap?) ##
 
 * Add command line option to allow bot to use SSL for IRC connections.  (Harder than what it looks and tends to break compatibility with Windows installs.)
+* Create a Django management command, called "admin", which will allow for creation of authentication credentials and assigning of permissions.
 * Make configurable mIRC colours for bible verses from web interface (in progress)
 * Make configurable mIRC colours for bible verses from private window in IRC
 * Make bot password settable from a protected INI file on the file system (as opposed to being a command line option).
