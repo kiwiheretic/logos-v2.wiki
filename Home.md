@@ -179,7 +179,7 @@ kiwiheretic (at) myself (dot) com
 * Rewrite the authentication system to use [Django authentication permission system](https://docs.djangoproject.com/en/1.7/topics/auth/customizing/#custom-permissions).
 * Make bot password settable from admin command (and deprecate command line option).
 * Design a way of keeping plugin commands from clobbering one another or one plugin from hiding commands from another plugin with a command having the same regex.  **[Testing, commit [b842080](https://github.com/kiwiheretic/logos-v2/commit/b842080fc944c5d3f999da549be32782317da00a)]**
-* Look at what's involved in making the blocking database calls asynchronous within Twisted.  I need to check to see if the django ORM can be used in a thread safe manner and therefore relegated to a separate thread.  (Rather complicated and involved I suspect for the sake of purity.)
+* ~~Look at what's involved in making the blocking database calls asynchronous within Twisted.  I need to check to see if the django ORM can be used in a thread safe manner and therefore relegated to a separate thread.  (Rather complicated and involved I suspect for the sake of purity.)~~  The reactor object is available to plugin authors and I think that is all that is needed.
 * Write a web page to perform bot functions (like join, part rooms)
 * Write room management IRC bot plugin
 * Rewrite the [internal web server](https://github.com/kiwiheretic/logos-v2/blob/master/bot/simple_webserver.py) to be more django-like and use the [django template system](https://docs.djangoproject.com/en/1.7/#the-template-layer).
