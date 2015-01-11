@@ -46,7 +46,8 @@ $ python manage.py runserver
 ```
 See the [Django documentation](https://docs.djangoproject.com/en/1.7/ref/django-admin/#runserver-port-or-address-port) for details.
 
-## Database Description ##
+# Database #
+## Description ##
 
 The various databases is stored in the folder sqlite-databases/.
 
@@ -70,7 +71,23 @@ The data model for the bibles.sqlite3.db database is as follows:
 
 You can see the individual fields of each model from the [models.py source](https://github.com/kiwiheretic/logos-v2/blob/master/logos/models.py).
 
-**Fixing Malformed Database Error**
+## Improving Performance using sqlite3 ##
+
+With sqlite3 connect to database _bibles.sqlite3.db_
+
+```
+$ sqlite3 bibles.sqlite3.db
+SQLite version 3.6.20
+Enter ".help" for instructions
+Enter SQL statements terminated with a ";"
+sqlite> analyze;
+sqlite> quit;
+$
+```
+
+This makes quite an improvement on search times whilst searching for verses with logos-v2.
+
+## Fixing Malformed Database Error ##
 
 Sometimes you see the error _django.db.utils.DatabaseError: database disk image is malformed_.  Sometimes it occurs after running an integrity check though the command line.
 ```
