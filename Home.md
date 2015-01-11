@@ -178,7 +178,7 @@ kiwiheretic (at) myself (dot) com
 * Make configurable mIRC colours for bible verses from private window in IRC
 * Make bot password settable from a protected INI file on the file system (as opposed to being a command line option).
 * Rewrite the authentication system to use [Django authentication permission system](https://docs.djangoproject.com/en/1.7/topics/auth/customizing/#custom-permissions).
-* Design a way of keeping plugin commands from clobbering one another or one plugin from hiding commands from another plugin with a command having the same regex.  (This will probably be done on  a separate branch due to the massiveness of the changes to the code base and plugins that will result.)  **[In Progress]**
+* Design a way of keeping plugin commands from clobbering one another or one plugin from hiding commands from another plugin with a command having the same regex.  (This will probably be done on  a separate branch due to the massiveness of the changes to the code base and plugins that will result.)  **[In Progress, commit [b842080](https://github.com/kiwiheretic/logos-v2/commit/b842080fc944c5d3f999da549be32782317da00a)]**
 * Look at what's involved in making the blocking database calls asynchronous within Twisted.  I need to check to see if the django ORM can be used in a thread safe manner and therefore relegated to a separate thread.  (Rather complicated and involved I suspect for the sake of purity.)
 * Write a web page to perform bot functions (like join, part rooms)
 * Write room management IRC bot plugin
