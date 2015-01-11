@@ -71,7 +71,7 @@ The data model for the bibles.sqlite3.db database is as follows:
 
 You can see the individual fields of each model from the [models.py source](https://github.com/kiwiheretic/logos-v2/blob/master/logos/models.py).
 
-## Improving Performance using sqlite3 ##
+## Improving Performance of sqlite3 ##
 
 With sqlite3 connect to database _bibles.sqlite3.db_
 
