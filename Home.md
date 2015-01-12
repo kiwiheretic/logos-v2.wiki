@@ -10,9 +10,11 @@ Note that whilst this project also includes the beginnings of a web project that
 
 ## Design Philosophy ##
 
-The design philosophy is basically "keep it simple and straightforward".  Does the world really need another monster bot like Supybot or Limnoria built on custom frameworks?  Whilst I acknowledge that there are sometimes valid reasons to "reinvent the wheel" this project tries not to do it gratuitously.
+The design philosophy is basically "keep it simple and straightforward".  Does the world really need another monster bot like Supybot or Limnoria developed on custom built frameworks?  Whilst I acknowledge that there are sometimes valid reasons to "reinvent the wheel" this project tries not to do it gratuitously.
 
-Other than that the design philosophy pretty much adopts Twisted philosophy for event driven programming and Django for ORM (Object Relational Mapping) and database management.  Their philosophies seem to be "tried and true" and so I decided I didn't need to make all my own mistakes trying to figure out how to achieve the work they have already accomplished.  In accordance with this there has been no attempt at adding threading (which would only way complicate things).  However if plugin authors want to use threading, and feel their plugin needs it to,  say, work around some blocking problem, then the Twisted threading features are available to them.
+Other than that the design philosophy pretty much adopts Twisted philosophy for event driven programming and Django for ORM (Object Relational Mapping) and database management.  Their frameworks are _tried and true_ and so I decided I didn't need to make all my own mistakes trying to figure out how to achieve the work they have already accomplished.  
+
+In accordance with this there has been no attempt at adding threading (which would only complicate things and make the code harder to debug).  However if plugin authors want to use threading, and feel their plugin needs it to,  say, work around some blocking problem, then the Twisted threading features are available to them.
 
 ## Starting the Bot ##
 
@@ -102,7 +104,7 @@ _More to come ..._
 
 
 
-### Dependencies ###
+### Package Dependencies ###
 
 Currently ...
   * Twisted 14.0
@@ -116,15 +118,30 @@ See the [requirements.txt](https://github.com/kiwiheretic/logos-v2/blob/master/r
 
 ### Database configuration ###
 
-Very little.  Uses sqlite3.
+If using sqlite3 database I would say very little at this stage.  Basically all that is needed (and this is taken from the README file) is:
+
+```bash
+$ python manage.py syncdb
+$ python manage.py syncdb --database=bibles
+$ python manage.py syncdb --database=settings
+$ python manage.py syncdb --database=game-data
+$ python manage.py loaddata --database=game-data scriptures.json
+$ python manage.py import
+```
+
+**Note:** The import command can take quite a long time to run.
 
 ### How to run tests ###
 
 Ummm .... still trying to figure out what constitutes a good test given the unpredictability and potential laggyness of IRC servers in general.
 
+### Writing tests ###
+
+Currently looking into tests something along the lines of [this post](http://newcoder.io/~drafts/networks/part-5/) which talks about writing synchronous tests for Twisted.  Other than that I expect it will be something in line with [django testing guidelines](https://docs.djangoproject.com/en/1.6/topics/testing/) (at least as much as possible).
+
 ### Deployment instructions ###
 
-As above
+To be written .... (really, not that complicated though.)
 
 ### Contribution guidelines ###
 
@@ -132,7 +149,7 @@ The best way to get started it to checkout a copy of the source code and run it 
 
 A "Quick Start" way of understanding this bot would be to understand Twisted IRC bots in general.  Here is a [good introduction](http://newcoder.io/~drafts/networks/part-3/) I found on the net.  Then have a look at the [official IRC Twisted documentation](http://twistedmatrix.com/documents/8.1.0/api/twisted.words.protocols.irc.IRCClient.html)
 
-Any questions regarding this bot please [open an issue](https://github.com/kiwiheretic/logos-v2/issues) and I will do my best to answer it in a timely manner.
+Any questions regarding this bot, or its documentation, please [open an issue](https://github.com/kiwiheretic/logos-v2/issues) and I will do my best to answer it in a timely manner.
 
 ## How to write plugins for the IRC bot ##
 
@@ -157,10 +174,6 @@ class MyPlugin(Plugin):
 ```
 The first parameter is the regex to match for this command, the second is the callable to invoke when the regex is matched, and the third is help text that is printed when someone types !help <plugin-name>.  Notice that the callable "speak" is provided regex as its first parameter.  This is simply a python [regular expression match object](https://docs.python.org/2/library/re.html#match-objects).
 
-### Writing tests ###
-
-Currently looking into tests something along the lines of [this post](http://newcoder.io/~drafts/networks/part-5/) which talks about writing synchronous tests for Twisted.  Other than that I expect it will be something in line with [django testing guidelines](https://docs.djangoproject.com/en/1.6/topics/testing/) (at least as much as possible).
-
 ### Code review ###
 
 To be written ...
@@ -173,7 +186,7 @@ kiwiheretic (at) myself (dot) com
 ## To Do (Roadmap?) ##
 
 * Add command line option to allow bot to use SSL for IRC connections.  (Harder than what it looks and tends to break compatibility with Windows installs.)
-* Create a Django management command, called "admin", which will allow for creation of authentication credentials and assigning of permissions.
+* Create a Django management command, called "admin", which will allow for creation of authentication credentials and assigning of permissions (rather than those lame !sysauth and !auth IRC commands currently used).
 * Make configurable mIRC colours for bible verses from web interface (in progress)
 * Make configurable mIRC colours for bible verses from private window in IRC
 * Rewrite the authentication system to use [Django authentication permission system](https://docs.djangoproject.com/en/1.7/topics/auth/customizing/#custom-permissions).
