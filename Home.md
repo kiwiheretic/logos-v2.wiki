@@ -139,6 +139,10 @@ Ummm .... still trying to figure out what constitutes a good test given the unpr
 
 Currently looking into tests something along the lines of [this post](http://newcoder.io/~drafts/networks/part-5/) which talks about writing synchronous tests for Twisted.  Other than that I expect it will be something in line with [django testing guidelines](https://docs.djangoproject.com/en/1.6/topics/testing/) (at least as much as possible).
 
+### Known Issues ###
+
+* Fails to work properly on Undernet servers if bot nickname is greater than 12 characters.  The Undernet server silently truncates the name causing a whole lot of Twisted IRC events to not fire.
+
 ### Deployment instructions ###
 
 To be written .... (really, not that complicated though.)
