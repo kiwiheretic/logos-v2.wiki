@@ -139,6 +139,8 @@ Ummm .... still trying to figure out what constitutes a good test given the unpr
 
 Currently looking into tests something along the lines of [this post](http://newcoder.io/~drafts/networks/part-5/) which talks about writing synchronous tests for Twisted.  Other than that I expect it will be something in line with [django testing guidelines](https://docs.djangoproject.com/en/1.6/topics/testing/) (at least as much as possible).
 
+After looking into this I am almost dumbfounded by the sheer effort there is in in trying to get Twisted tests to work with my "anti flood" timers that I've had no recourse but to throw my hands up in defeat.  The lack of sequential processing of the packet pipeline, by IRC servers, makes testing for a response virtually impossible.  Therefore I am looking at a way of writing tests to test at the "plugin level" only.  
+
 ### Known Issues ###
 
 * Fails to work properly on Undernet servers if bot nickname is greater than 12 characters.  The Undernet server silently truncates the name causing a whole lot of Twisted IRC events to not fire.
