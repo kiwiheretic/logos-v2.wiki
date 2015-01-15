@@ -133,13 +133,19 @@ $ python manage.py import
 
 ### How to run tests ###
 
-Ummm .... still trying to figure out what constitutes a good test given the unpredictability and potential laggyness of IRC servers in general.
+```
+$ python manage.py test
+```
 
 ### Writing tests ###
 
-Currently looking into tests something along the lines of [this post](http://newcoder.io/~drafts/networks/part-5/) which talks about writing synchronous tests for Twisted.  Other than that I expect it will be something in line with [django testing guidelines](https://docs.djangoproject.com/en/1.6/topics/testing/) (at least as much as possible).
+Currently working on some tests for testing plugins.  For writing tests see [django testing guidelines](https://docs.djangoproject.com/en/1.6/topics/testing/).  I plan on having a better write up here soon.
 
-After looking into this I am almost dumbfounded by the sheer effort there is in in trying to get Twisted tests to work with my "anti flood" timers that I've had no recourse but to throw my hands up in defeat.  The lack of sequential processing of the packet pipeline, by IRC servers, makes testing for a response virtually impossible.  Therefore I am looking at a way of writing tests to test at the "plugin level" only.  
+### My rant about tests ###
+
+Still trying to figure out what constitutes a good test given the unpredictability and potential laggyness of IRC servers in general.  The amount of confusion caused by netsplits and the fact that not all IRC servers behave the same way (notably Undernet servers).
+
+After looking at writing tests at the protocol level I was dumbfounded by the sheer effort there is in in trying to get Twisted tests to work at that level.  The biggest problem was timers and they were not just in my own code.  In my own code I use "anti flood" timers, to stop all the responses from plugins flooding a room.  This in itself has made it impossible for me to use the Twisted testing framework at that level. I've had no recourse but to throw my hands up in defeat.  
 
 ### Known Issues ###
 
