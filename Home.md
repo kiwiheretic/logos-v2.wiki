@@ -169,7 +169,7 @@ I may be able to test at protocol level using something like this:
         self.failIfEqual(server.transport, None)
 ```
 
-Taken from [this post](http://www.math.uiuc.edu/~gfrancis/illimath/windows/aszgard_mini/pylibs/twisted/test/test_loopback.py).  The only trick here is that I think the loopback process continues until loseConnection(...) is called.  So a mock IRC server would have to be used to produce the tests.
+Taken from [this post](http://www.math.uiuc.edu/~gfrancis/illimath/windows/aszgard_mini/pylibs/twisted/test/test_loopback.py).  The only trick here is that I think the loopback process continues until loseConnection(...) is called.  So a mock IRC server would have to be used to produce the tests.  Looks like there is the beginnings of an IRC server in Twisted python [in this post](http://stackoverflow.com/questions/3141451/good-example-of-twisted-irc-server).
 
 ### Known Issues ###
 
