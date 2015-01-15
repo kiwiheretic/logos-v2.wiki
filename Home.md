@@ -147,6 +147,30 @@ Still trying to figure out what constitutes a good test given the unpredictabili
 
 After looking at writing tests at the protocol level I was dumbfounded by the sheer effort there is in in trying to get Twisted tests to work at that level.  The biggest problem was timers and they were not just in my own code.  In my own code I use "anti flood" timers, to stop all the responses from plugins flooding a room.  This in itself has made it impossible for me to use the Twisted testing framework at that level. I've had no recourse but to throw my hands up in defeat.  
 
+### Updated rant or possible solution ###
+
+I may be able to test at protocol level using something like this:
+
+```python
+    def test_makeConnection(self):
+        """
+        Test that the client and server protocol both have makeConnection
+        invoked on them by loopbackAsync.
+        """
+        class TestProtocol(Protocol):
+            transport = None
+            def makeConnection(self, transport):
+                self.transport = transport
+
+        server = TestProtocol()
+        client = TestProtocol()
+        loopback.loopbackAsync(server, client)
+        self.failIfEqual(client.transport, None)
+        self.failIfEqual(server.transport, None)
+```
+
+Taken from [this post](http://www.math.uiuc.edu/~gfrancis/illimath/windows/aszgard_mini/pylibs/twisted/test/test_loopback.py).  The only trick here is that I think the loopback process continues until loseConnection(...) is called.  So a mock IRC server would have to be used to produce the tests.
+
 ### Known Issues ###
 
 * Fails to work properly on Undernet servers if bot nickname is greater than 12 characters.  The Undernet server silently truncates the name causing a whole lot of Twisted IRC events to not fire.
