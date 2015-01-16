@@ -139,7 +139,7 @@ $ python manage.py test
 
 ### Writing tests ###
 
-Currently working on some tests for testing plugins.  For writing tests see [django testing guidelines](https://docs.djangoproject.com/en/1.6/topics/testing/).  I plan on having a better write up here soon.
+Currently working on some tests for testing plugins.  For writing tests see [django testing guidelines](https://docs.djangoproject.com/en/1.6/topics/testing/).  I plan on having a better write up here soon. Here is my [initial attempt at writing a test](https://github.com/kiwiheretic/logos-v2/blob/master/bot/tests.py) for the plugin system. 
 
 ### My rant about tests ###
 
