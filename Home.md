@@ -227,10 +227,7 @@ kiwiheretic (at) myself (dot) com
 ## To Do (Roadmap?) ##
 
 * Rewrite the authentication system.
-  * To use [Django authentication permission system](https://docs.djangoproject.com/en/1.7/topics/auth/customizing/#custom-permissions).
-  * Create a [Django management command](https://docs.djangoproject.com/en/1.7/howto/custom-management-commands/), called "admin", which will allow for creation of authentication 
-credentials and assigning of permissions (rather than those lame !sysauth and !auth IRC commands currently used).
-  * Make bot password settable from admin command (and deprecate command line option).
+  * Completed in commit ebce99d625be95dfa66d2f18095aae2f66afaae9.
 * mIRC Colours
   * Make configurable mIRC colours for bible verses from web interface (in progress)
   * Make configurable mIRC colours for bible verses from private window in IRC
