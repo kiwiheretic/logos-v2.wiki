@@ -142,7 +142,7 @@ kiwiheretic (at) myself (dot) com
   * Make configurable mIRC colours for bible verses from web interface (in progress)
   * Make configurable mIRC colours for bible verses from private window in IRC
 * Plugin System Improvement
-  * Create a mechanism for activating or deactivating plugins on a per room basis.  This should have an "activate_plugins", "deactivate_plugins" permissions in the permission system.
+  * Create a mechanism for activating or deactivating plugins on a per room basis.  This should have an "enable_plugins" permission in the permission system.  **[Testing, soon to be committed to repo]**
   * Design a way of keeping plugin commands from clobbering one another or one plugin from hiding commands from another plugin with a command having the same regex.  **[Testing, commit [b842080](https://github.com/kiwiheretic/logos-v2/commit/b842080fc944c5d3f999da549be32782317da00a)]**
   * Write room management IRC bot plugin
   * Add [wordpress functionality](https://python-wordpress-xmlrpc.readthedocs.org/en/latest/ref/wordpress.html) to a bot plugin.
