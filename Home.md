@@ -1,5 +1,10 @@
 Welcome to the logos-v2 wiki!
 
+## Other Pages ##
+
+* [Administering Users (shell)](https://github.com/kiwiheretic/logos-v2/wiki/Administering-users-from-shell)
+* [Administering Plugins](https://github.com/kiwiheretic/logos-v2/wiki/Administering-Plugins)
+
 ## Preamble ##
 
 This is where I add any development notes.  Such information such as how to use and extend this bot can be found here.  Note that any relevant documentation, that is available elsewhere, is hyper-linked into this document and should be used to supplement content in this wiki.
