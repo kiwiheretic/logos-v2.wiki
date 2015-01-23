@@ -1,4 +1,8 @@
-Plugins can be listed by typing !list plugins (assuming ! is the room trigger)
+To enable or disable plugins you need to have at least **enable_plugins** permission for a given room.  **enable_plugins** allows for both enabling and disabling of plugins however a short plugin permission name was preferred.  If you have **room_admin** permission you have access to enable or disable plugins for your room.  If you have **net_admin** permission you have access to enable/disable plugins for any room.  These are higher permissions so they include the **enable_plugins** permission.
+
+### Listing Plugins ###
+
+Plugins can be listed by typing .list plugins (assuming . is the room trigger)
 
 ```
 <kiwiheretic> .list plugins 
@@ -16,12 +20,29 @@ Plugins can be listed by typing !list plugins (assuming ! is the room trigger)
 <Logos2>   system......... True
 <Logos2>   scripture_game. False
 ```
-
-To enable or disable plugins you need to have at least **enable_plugins** permission for a given room.  If you have **room_admin** permission you have access to enable or disable plugins for your room.  If you have **net_admin** permission you have access to enable/disable plugins for any room.  
-
+----
 **Coming soon**
 
 If you have **net_disable_plugin** or **net_admin** you can disable plugins for entire IRC network.
 
+----
 
+### Enabling Plugins ###
 
+To enable a plugin use:
+```
+.enable plugin <#room> <plugin_id>
+```
+for instance ...
+```
+.enable plugin #myroom bible
+```
+
+To disable a plugin use...
+```
+.disable plugin <#room> <plugin_id>
+```
+for instance ...
+```
+.disable plugin #myroom bible
+```
