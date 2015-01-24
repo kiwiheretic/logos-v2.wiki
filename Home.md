@@ -130,17 +130,14 @@ kiwiheretic (at) myself (dot) com
   * Make the plugin system more modular.  Preferably each should be in its own folder within the plugin folder.
   * Add web page configuration capability to plugin system.
   * Design a web page for fast and easy web scraping addon creation using a web wizard.  Kind of a "design your own plugin" web wizard.
-
-* Rewrite the [internal web server](https://github.com/kiwiheretic/logos-v2/blob/master/bot/simple_webserver.py) to be more django-like and use the [django template system](https://docs.djangoproject.com/en/1.7/#the-template-layer).  _Do we really need a separate internal web server in the bot given that we already have an internal rpc server?  (Note this is entirely separate from the Django web server interface to the database.)_
-
 * Write a web page to perform bot functions (like join, part rooms)
-
 * Be the first IRC bot to land on the moon ;)
 
 ## To do or not to do (that is the question) ##
 
 Sometimes it seems as though what might otherwise be a good idea starts to look impractical later on down the track.  I've listed some of these things here and maybe at some point in the future they will be revisited.
 
+* Rewrite the [internal web server](https://github.com/kiwiheretic/logos-v2/blob/master/bot/simple_webserver.py) to be more django-like and use the [django template system](https://docs.djangoproject.com/en/1.7/#the-template-layer).  _Do we really need a separate internal web server in the bot given that we already have an internal rpc server?  (Note this is entirely separate from the Django web server interface to the database.)_
 * Look at what's involved in making the blocking database calls asynchronous within Twisted.  I need to check to see if the django ORM can be used in a thread safe manner and therefore relegated to a separate thread.  (Rather complicated and involved I suspect for the sake of purity.  The reactor object is available to plugin authors and I think that is all that is needed.)
 * Look at what's involved in making the bot compatible with supybot plugins (if feasible).
 * Add command line option to allow bot to use SSL for IRC connections.  (Harder than what it looks and tends to break compatibility with Windows installs.)
