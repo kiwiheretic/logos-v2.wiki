@@ -3,6 +3,7 @@ Welcome to the logos-v2 wiki!
 ## Other Pages ##
 
 * [Administering Users (shell)](https://github.com/kiwiheretic/logos-v2/wiki/Administering-users-from-shell)
+* [Administering Users (IRC)](https://github.com/kiwiheretic/logos-v2/wiki/Adminstering-Users-(IRC))
 * [Administering Plugins](https://github.com/kiwiheretic/logos-v2/wiki/Administering-Plugins)
 
 ## Preamble ##
