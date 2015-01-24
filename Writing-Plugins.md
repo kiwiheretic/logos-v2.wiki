@@ -37,3 +37,56 @@ There are two methods you can add to your plugin.
         """ Do any room cleanup here """
 ```
 These two events are triggered when the bot enters or leaves a room.  There is one caveat.  If these methods are in a plugin that is disabled when the bot starts up these events will not be triggered.  They will instead be triggered when the plugin is enabled and disabled (even though the bot remains in the room at this time).  I decided against creating two new events _on_plugin_enable_ and _on_plugin_disable_ as this would complicate the life of the plugin writer and these existing join and part methods serve the same purpose (as least as far as I can tell).
+
+### Adding Customer Permissions ###
+
+To add custom permissions you need to add them to the [models.py](https://github.com/kiwiheretic/logos-v2/blob/master/logos/models.py) file under the models NetworkPermissions or RoomPermissions.
+
+Example:
+```python
+class NetworkPermissions(models.Model):    
+    network = models.TextField()
+    class Meta:
+        permissions = (
+            ('net_admin', 'Create user logins and assign permissions'),
+            ('join_or_part_room', 'Join or part bot to rooms'),
+            ('irc_cmd', 'Issue arbitrary command to bot'),
+            ('set_pvt_version', 'Set bible version default in private chat window'),
+            ('change_pvt_trigger', 'Set trigger used in private chat window'),
+            
+        )
+                
+class RoomPermissions(models.Model):
+    network = models.TextField()
+    room = models.TextField()
+    class Meta:
+        permissions = (
+            ('room_admin', 'Assign permissions to existing users of own room'),
+            ('change_trigger', 'Change trigger'),
+            ('set_default_translation', 'Set default room translation'),
+            ('set_verse_limits', 'Set room verse limits'),
+            ('set_greeting', 'Set room greeting message'),
+            ('can_speak', 'Speak through bot'),
+            ('start_game', 'Can start scripture game'),
+        )
+```
+
+That's pretty much all there is to declaring a permission.  You would just add it to the list on one of those model classes.  You will need to run **python manage.py syncdb**, from the shell, before your permission will be written to the database.
+
+To act on a network permission you add the following to your plugin:
+
+```python 
+        if self.get_auth().is_authorised(nick, self.network, '#', 'my_custom_network_permission'):
+            ## Do your authorised task here...
+        else:
+            self.msg(chan, "You are not authorised or not logged in")       
+```
+
+or to act on a room permission...
+
+```python 
+        if self.get_auth().is_authorised(nick, self.network, room, 'my_custom_room_permission'):
+            ## Do your authorised task here...
+        else:
+            self.msg(chan, "You are not authorised or not logged in")       
+```
