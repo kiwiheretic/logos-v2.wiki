@@ -1,0 +1,68 @@
+Once you have the **net_admin** permission ([assigned from the shell](https://github.com/kiwiheretic/logos-v2/wiki/Administering-users-from-shell)) you are able to perform most actions from IRC.  Note that the instructions on this page assume that the trigger has been set to ".".  
+
+### Logging into Bot ###
+
+Before you can issue the commands below you need to be logged into the bot with the **!login &lt;password&gt;** command.  This requires that you currently are using the nick corresponding to the username that has been added to the database for this password.  (See **.add user** command below**).  **It is highly recommended that you log into the bot in a private message so that you don't risk comprimising the security of your login.**   
+
+### Adding Users ###
+
+To add users do the following. 
+```
+.add user <nick> <email> <password>
+```
+So to assign a nick like _fred_ with email address of _fred@me.com_ and a password of _spaghetti_ you would type the following:
+
+```
+.add user fred fred@me.com spaghetti
+```
+Thus fred would be entered into the database as **fred**.  He would have to asume the nick **fred** and type **.login spaghetti** before he was recognised by the bot.
+
+### listing users ###
+
+To see a list of users type
+```
+.list users
+```
+
+### assigning permissions to users ###
+
+To see all the available permissions type 
+**.list permissions** or **.list perms** for short form.
+
+Example:
+```
+<Kiwiheretic> .list perms
+<Logos2> === Network Permissions ===
+<Logos2> net_admin, join_or_part_room, irc_cmd, set_pvt_version, change_pvt_trigger
+<Logos2> === Room Permissions ===
+<Logos2> room_admin, change_trigger, set_default_translation, set_verse_limits, set_greeting, can_speak, enable_plugins
+```
+
+These are all the permission IDs for the different access to the bot.  There are two that are special: **net_admin** and **room_admin**.  The **net_admin** has every permission automatically.  The **room_admin** has every permission for his assigned rooms.
+
+To assign a permission, say _can_speak_, to user _fred_, in room #myroom, you would type:
+```
+.assign perm #myroom fred can_speak
+```
+
+The _can_speak_ permission allows someone to speak trhough the bot using the **.say** command.
+
+### Removing Permissions from Users ###
+
+To remove a permission you would use the following:
+```
+.unassign perm <room> <nick> <perm_id> 
+```
+
+For instance to remove _can_speak_ from fred type:
+```
+.unassign perm #myroom fred can_speak
+```
+
+### Network permissions ###
+
+To assign a network permission you need to be a **net_admin**.  You just leave out the room parameter when you use the **.assign** command.  For example you would type:
+```
+.assign perm fred irc_cmd
+```
+The _irc_cmd_ allows fred to issue any IRC command as the bot.  For instance change the bot nick (which would change the bot's nick on all rooms on IRC).
