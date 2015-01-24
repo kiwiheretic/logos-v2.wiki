@@ -63,7 +63,7 @@ Still trying to figure out what constitutes a good test given the unpredictabili
 
 After looking at writing tests at the protocol level I was dumbfounded by the sheer effort there is in in trying to get Twisted tests to work at that level.  The biggest problem was timers and they were not just in my own code.  In my own code I use "anti flood" timers, to stop all the responses from plugins flooding a room.  This in itself has made it impossible for me to use the Twisted testing framework at that level. I've had no recourse but to throw my hands up in defeat.  
 
-### Updated rant or possible solution ###
+### Possible answer to rant ###
 
 I may be able to test at protocol level using something like this:
 
