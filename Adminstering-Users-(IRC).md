@@ -51,7 +51,7 @@ The _can_speak_ permission allows someone to speak trhough the bot using the **.
 
 To remove a permission you would use the following:
 ```
-.unassign perm <room> <perm_id> to <nick>  
+.unassign perm <room> <perm_id> from <nick>  
 ```
 
 For instance to remove _can_speak_ from fred type:
