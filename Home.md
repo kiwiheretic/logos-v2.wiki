@@ -26,9 +26,10 @@ In accordance with this there has been no attempt at adding threading (which wou
 
 The minimal command line configuration to start the bot would look like the following: 
 ```
-$ python manage.py run_biblebot -s irc.server.net -n Logos --engine-room='#mybotcontrol' -P password
+$ python manage.py run_biblebot -s irc.server.net -n Logos --engine-room='#mybotcontrol' 
 ```
-
+(**Note:** _We no longer need a password option on the command line and it is no longer used.  You should now create an admin user using the [manage.py shell commands](https://github.com/kiwiheretic/logos-v2/wiki/Administering-users-from-shell)_ )
+  
 To see all options type the following:
 ```
 $ python manage.py run_biblebot --help
