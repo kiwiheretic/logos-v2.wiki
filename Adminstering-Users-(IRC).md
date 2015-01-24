@@ -38,7 +38,7 @@ Example:
 <Logos2> room_admin, change_trigger, set_default_translation, set_verse_limits, set_greeting, can_speak, enable_plugins
 ```
 
-These are all the permission IDs for the different access to the bot.  There are two that are special: **net_admin** and **room_admin**.  The **net_admin** has every permission automatically.  The **room_admin** has every permission for his assigned rooms.
+These are all the permission IDs for the different access to the bot.  There are two that are special: **net_admin** and **room_admin**.  The **net_admin** has every permission automatically.  The **room_admin** has every room permission for his assigned rooms.
 
 To assign a permission, say _can_speak_, to user _fred_, in room #myroom, you would type:
 ```
