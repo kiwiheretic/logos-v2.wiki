@@ -25,3 +25,15 @@ class MyPlugin(Plugin):
         self.say(room, text)
 ```
 The first parameter is the regex to match for this command, the second is the callable to invoke when the regex is matched, and the third is help text that is printed when someone types !help <plugin-name>.  Notice that the callable "speak" is provided regex as its first parameter.  This is simply a python [regular expression match object](https://docs.python.org/2/library/re.html#match-objects).
+
+### When the Bot Joins or Leaves ###
+
+There are two methods you can add to your plugin.
+```
+    def joined(self, chan):
+        """ Do any room initialisation here """
+
+    def left(self, chan):
+        """ Do any room cleanup here """
+```
+These two events are triggered when the bot enters or leaves a room.  There is one caveat.  If these methods are in a plugin that is disabled when the bot starts up these events will not be triggered.  They will instead be triggered when the plugin is enabled and disabled (even though the bot remains in the room at this time).  I thought that, at this stage, not to create two new events _on_plugin_enable_ and _on_plugin_disable_ as this would complicate the life of the plugin writer and these existing join and part methods serve the same purpose (as least as far as I can tell).
