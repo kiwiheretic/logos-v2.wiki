@@ -42,7 +42,7 @@ These are all the permission IDs for the different access to the bot.  There are
 
 To assign a permission, say _can_speak_, to user _fred_, in room #myroom, you would type:
 ```
-.assign perm #myroom fred can_speak
+.assign perm #myroom can_speak to fred
 ```
 
 The _can_speak_ permission allows someone to speak trhough the bot using the **.say** command.
@@ -51,18 +51,18 @@ The _can_speak_ permission allows someone to speak trhough the bot using the **.
 
 To remove a permission you would use the following:
 ```
-.unassign perm <room> <nick> <perm_id> 
+.unassign perm <room> <perm_id> to <nick>  
 ```
 
 For instance to remove _can_speak_ from fred type:
 ```
-.unassign perm #myroom fred can_speak
+.unassign perm #myroom can_speak from fred
 ```
 
 ### Network permissions ###
 
 To assign a network permission you need to be a **net_admin**.  You just leave out the room parameter when you use the **.assign** command.  For example you would type:
 ```
-.assign perm fred irc_cmd
+.assign perm irc_cmd to fred 
 ```
 The _irc_cmd_ allows fred to issue any IRC command as the bot.  For instance change the bot nick (which would change the bot's nick on all rooms on IRC).
