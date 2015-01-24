@@ -76,7 +76,7 @@ That's pretty much all there is to declaring a permission.  You would just add i
 To act on a network permission you add the following to your plugin:
 
 ```python 
-        if self.get_auth().is_authorised(nick, self.network, '#', 'my_custom_network_permission'):
+        if self.get_auth().is_authorised(nick, '#', 'my_custom_network_permission'):
             ## Do your authorised task here...
         else:
             self.msg(chan, "You are not authorised or not logged in")       
@@ -85,7 +85,7 @@ To act on a network permission you add the following to your plugin:
 or to act on a room permission...
 
 ```python 
-        if self.get_auth().is_authorised(nick, self.network, room, 'my_custom_room_permission'):
+        if self.get_auth().is_authorised(nick, room, 'my_custom_room_permission'):
             ## Do your authorised task here...
         else:
             self.msg(chan, "You are not authorised or not logged in")       
