@@ -38,7 +38,7 @@ There are two methods you can add to your plugin.
 ```
 These two events are triggered when the bot enters or leaves a room.  There is one caveat.  If these methods are in a plugin that is disabled when the bot starts up these events will not be triggered.  They will instead be triggered when the plugin is enabled and disabled (even though the bot remains in the room at this time).  I decided against creating two new events _on_plugin_enable_ and _on_plugin_disable_ as this would complicate the life of the plugin writer and these existing join and part methods serve the same purpose (as least as far as I can tell).
 
-### Adding Customer Permissions ###
+### Adding Custom Permissions ###
 
 To add custom permissions you need to add them to the [models.py](https://github.com/kiwiheretic/logos-v2/blob/master/logos/models.py) file under the models NetworkPermissions or RoomPermissions.
 
