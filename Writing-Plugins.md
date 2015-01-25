@@ -90,3 +90,5 @@ or to act on a room permission...
         else:
             self.msg(chan, "You are not authorised or not logged in")       
 ```
+
+One more thing, if is_authorised(...) is passed an invalid permission identifier then one of the asserts will fail inside this method and raise an AssertError.  Maybe at a future time I will raise a proper exception for it.
