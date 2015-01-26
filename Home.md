@@ -119,6 +119,7 @@ kiwiheretic (at) myself (dot) com
 
 * Rewrite the authentication system.
   * Completed in commit ebce99d625be95dfa66d2f18095aae2f66afaae9.
+  * Make usernames (nicks) [case independent](http://blog.shopfiber.com/?p=220) in the database.
 * mIRC Colours
   * Make configurable mIRC colours for bible verses from web interface (in progress)
   * Make configurable mIRC colours for bible verses from private window in IRC
