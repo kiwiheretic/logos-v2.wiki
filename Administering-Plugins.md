@@ -20,16 +20,16 @@ Plugins can be listed by typing .list plugins (assuming . is the room trigger)
 <Logos2>   system......... True
 <Logos2>   scripture_game. False
 ```
-----
-**Coming soon**
 
-If you have **net_disable_plugins** or **net_admin** you can disable plugins for entire IRC network.
+### Enabling/Disabling Plugins for Network ###
+
+If you have **net_disable_plugins** or **net_admin** you can enable/disable plugins for entire IRC network.
 
 Use **net enable plugin &lt;plugin_name&gt;** or **net disable plugin &lt;plugin_name&gt;** to enable or disable  plugins respectively.
 
-----
+### Enabling Plugins for Individual Rooms ###
 
-### Enabling Plugins ###
+Even though a plugin is enabled for the network, they still need to be enabled for individual rooms.  This is so room owners have some control over which plugins are in use in their own rooms.
 
 To enable a plugin use:
 ```
