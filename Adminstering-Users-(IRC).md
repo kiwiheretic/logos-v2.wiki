@@ -6,7 +6,7 @@ Before you can issue the commands below you need to be logged into the bot with 
 
 ### Adding Users ###
 
-To add users do the following. 
+To add users you must have the **net_admin** permission.  Once you have it you can perform the following. 
 ```
 .add user <nick> <email> <password>
 ```
@@ -38,7 +38,7 @@ Example:
 <Logos2> room_admin, change_trigger, set_default_translation, set_verse_limits, set_greeting, can_speak, enable_plugins
 ```
 
-These are all the permission IDs for the different access to the bot.  There are two that are special: **net_admin** and **room_admin**.  The **net_admin** has every permission automatically.  The **room_admin** has every room permission for his assigned rooms.  **Note:  You must have either _net_admin_ or _room_admin_ yourself  in order to assign permissions.**
+These are all the permission IDs for the different access to the bot.  There are two that are special: **net_admin** and **room_admin**.  The **net_admin** has every permission automatically.  The **room_admin** has every room permission for his assigned rooms.  **Note:  You must have _net_admin_ permission in order to assign permissions.  (I may later change this to include "room_admin" permission for their selected rooms.** 
 
 To assign a permission, say _can_speak_, to user _fred_, in room #myroom, you would type:
 ```
