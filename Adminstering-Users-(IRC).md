@@ -66,3 +66,21 @@ To assign a network permission you need to be a **net_admin**.  You just leave o
 .assign perm irc_cmd to fred 
 ```
 The _irc_cmd_ allows fred to issue any IRC command as the bot.  For instance change the bot nick (which would change the bot's nick on all rooms on IRC).
+
+## Currently Implemented Permissions ##
+
+Some permissions are network wide, others are only applicable to a given room.  The later are called room permissions.  This is a list of currently implemented permissions with their permission identifiers and descriptions.
+
+* **net_admin** - (Network) Do anything at all with the bot
+* **room_admin** - (Room) Perform any room function in your authorised room(s) with the bot
+* **net_disable_plugins** - (Network) Disable or enable plugins for use on a network.
+* **enable_plugins** - (Room) Enable or disable a plugin for one of your authorised rooms.
+* **join_or_part_room** - (Network) Allow to join or part the bot to rooms 
+* **can_speak** - (Room) Can speak through the bot for a given room
+* **set_greeting** - (Room) Can set greeting message for given room
+* **change_trigger** - (Room) Can change trigger for a given room
+* **change_pvt_trigger** - (Network) Can change private window trigger
+* **irc_cmd** - (Network) Can cause bot to issue any IRC command as bot
+* **set_pvt_version** - (Network) Can set default bible translation used in private window
+* **set_default_translation** - (Room) Can set default bible translation used in a given room
+* **set_verse_limits** - (Room) Can set bible search results and verse display limits that the bot can display in room in one go.  (Useful to reduce flooding.)
