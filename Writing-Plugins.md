@@ -92,3 +92,36 @@ or to act on a room permission...
 ```
 
 One more thing, if is_authorised(...) is passed an invalid permission identifier then one of the asserts will fail inside this method and raise an AssertError.  Maybe at a future time I will raise a proper exception for it.
+
+### Enabling your Plugin ###
+
+Before your plugin will do anything you have to enable it.  The line ...
+
+```python
+    plugin = ("my_plugin", "Simple Demo Plugin")
+```
+
+defines your plugin.  The first word in the parenthesis (shown in this example as "my_plugin") is your &lt;plugin_id&gt; and must be enabled before your plugin will do anything useful.
+
+```
+!net enable plugin <plugin_id>
+!enable plugin #<room> <plugin_id>
+```
+
+This will enable the plugin to work in the room you specify above.  Always check your plugin is enabled by issuing  *!list plugins*.
+
+```
+<Logos2> === Plugins ===
+<Logos2>   === Network Level ===
+<Logos2>     bible.......... True
+<Logos2>     scripture_game. False
+<Logos2>     system......... True
+<Logos2>     my_plugin...... True
+<Logos2>   === Room Level ===
+<Logos2>     Room: #Logos2
+<Logos2>       bible.......... True
+<Logos2>       system......... True
+<Logos2>       my_plugin...... True
+<Logos2> *** End of List ***
+```
+You should see your plugin enabled at both the network and the room you are testing in.
