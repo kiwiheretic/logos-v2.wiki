@@ -27,6 +27,10 @@ You add users by using the command
 ```
 $ python manage.py admin adduser <username> <email> <password>
 ```
+## What does &lt;network&gt; refer to?
+
+**Read this to avoid some confusion:**
+I add this section because there seems to be some confusion what is meant by &lt;network&gt;.  It always refers to the IRC server, not the network the hosting computer is part of.  Perhaps it would have been better to name it &lt;IRC-server-name&gt; in hindsight.
 
 ## Assigning Permissions ##
 
