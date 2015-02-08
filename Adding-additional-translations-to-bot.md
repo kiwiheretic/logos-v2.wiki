@@ -1,4 +1,4 @@
-The translations need to be in CancelBot format and placed into the bibles/ folder.  The folder name, containing all the translations files should be the translation abbreviation that will be used to select this particular version from IRC.  For example:
+The translations need to be in CancelBot format (I kind of called it that but this format is explained below) and placed into the bibles/ folder.  The folder name, containing all the translations files should be the translation abbreviation that will be used to select this particular version from IRC.  For example:
 
 ```
 bibles/
