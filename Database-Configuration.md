@@ -8,7 +8,7 @@ The various databases is stored in the folder sqlite-databases/.
 * bible.sqlite3.db
   *  Contains the actual imported bible translations and generated concordance tables.
 * settings.sqlite3.db
-  *  Contains the IRC room settings and mIRC colour settings for verse display.  (This one is kind of deprecated and the data will be moving into default.sqlite3.db or I will change default.sqlite3.db to settings.sqlite3.db and merge the two.)
+  *  Contains the IRC room settings and mIRC colour settings for verse display.  (This one is kind of deprecated and the data will be moving into default.sqlite3.db.)
 * game-data.sqlite3.db
   *  Contains the game scores and scriptures for the scripture game.
 
