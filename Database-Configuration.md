@@ -4,13 +4,13 @@
 The various databases is stored in the folder sqlite-databases/.
 
 * default.sqlite3.db
-  *  The default django database for storing user session data and other standard django tables.
+  *  The default django database for storing user session data and other standard django tables.  Also contains the user and network permission records.
 * bible.sqlite3.db
   *  Contains the actual imported bible translations and generated concordance tables.
 * settings.sqlite3.db
   *  Contains the IRC room settings and mIRC colour settings for verse display.  (This one is kind of deprecated and the data will be moving into default.sqlite3.db.)
 * game-data.sqlite3.db
-  *  Contains the game scores and scriptures for the scripture game.
+  *  Contains the game scores and scriptures for the scripture game.  Used exclusively by the Scripture Challenge game plugin.
 
 The data model for the bibles.sqlite3.db database is as follows:
 
