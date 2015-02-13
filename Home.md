@@ -56,7 +56,11 @@ $ python manage.py test
 
 ### Writing tests ###
 
-Currently working on some tests for testing plugins.  For writing tests see [django testing guidelines](https://docs.djangoproject.com/en/1.6/topics/testing/).  I plan on having a better write up here soon. Here is my [initial attempt at writing a test](https://github.com/kiwiheretic/logos-v2/blob/master/plugins/bible/tests.py) for the plugin system. 
+Writing test cases is pretty much based on python 2.7 [unittest](https://docs.python.org/2/library/unittest.html) testing.  The key difference is that you subclass your test from _LogosTestCase_ rather than _unittest.TestCase_.  Tests can be invoked from the Django system by typing:
+```
+python manage.py test
+```
+Other [Django testing documentation](https://docs.djangoproject.com/en/1.7/topics/testing/) may be useful also.  I plan on having a better write up here soon. Here is my [sample test for the bible plugin](https://github.com/kiwiheretic/logos-v2/blob/master/plugins/bible/tests.py) for the plugin system. Basically any python file that begins with _test_ will be invoked by the Django testing framework.  If writing a new bot plugin then its a good idea to put the test file in the same folder as the plugin.py file.
 
 ### My rant about tests ###
 
