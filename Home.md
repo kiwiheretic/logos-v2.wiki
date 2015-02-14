@@ -22,6 +22,10 @@ Other than that the design philosophy pretty much adopts Twisted philosophy for 
 
 In accordance with this there has been no attempt at adding threading (which would only complicate things and make the code harder to debug).  However if plugin authors want to use threading, and feel their plugin needs it to,  say, work around some blocking problem, then the Twisted threading features are available to them.
 
+## Python 3? ##
+
+There is a long term goal to port this bot to Python 3.  However Twisted is not currently supported by Python 3 so usage of Twisted libraries would have to be dropped.  There is not much in the way of Asynchronous Networking libraries currently supported by Python 3.  Currently looking at the possibility of using [Asyncio Library](https://docs.python.org/3/library/asyncio.html) but this needs a lot of work.
+
 ## Starting the Bot ##
 
 The minimal command line configuration to start the bot would look like the following: 
