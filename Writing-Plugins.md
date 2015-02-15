@@ -133,12 +133,58 @@ You can define your own database tables using the Django models conventions.  Th
 ```python
 from django.db import models
 
+DB_ROUTER="settings"
+
 class NickBans(models.Model):
     nick = models.TextField()
     ban_reason = models.TextField(null=True, blank=True)
     class Meta:
         app_label = 'logos'
 ```
+
+The DB_ROUTER line is completely optional.  You can omit that from your models.py file if you wish and in many cases you may choose to do just that.  This mostly a matter of preference and personal taste.  I use it to specify a different database to the default one which in this case is called settings.  The complete parameters are in logos/settings.py and, at the time of writing of this document, consists of the following statements:
+
+```python
+DATABASES = {
+    'default' : {
+        'ENGINE': 'django.db.backends.sqlite3', # Add 'postgresql_psycopg2', 'mysql', 'sqlite3' or 'oracle'.
+        'NAME': os.path.join(DB_ROOT, 'default.sqlite3.db'),
+        'USER': '',
+        'PASSWORD': '',
+        'HOST': '',                      # Empty for localhost through domain sockets or '127.0.0.1' for localhost through TCP.
+        'PORT': '',                      # Set to empty string for default.
+    },        
+
+    'bibles': {
+        'ENGINE': 'django.db.backends.sqlite3', # Add 'postgresql_psycopg2', 'mysql', 'sqlite3' or 'oracle'.
+        'NAME': os.path.join(DB_ROOT, 'bibles.sqlite3.db'),  # Or path to database file if using sqlite3.
+        'TEST_NAME': os.path.join(DB_ROOT, 'test-bibles.sqlite3.db'),
+        # Don't overwrite the test database
+        'CLOBBER_TEST_DB':False,
+        'USER': '',
+        'PASSWORD': '',
+        'HOST': '',                      # Empty for localhost through domain sockets or '127.0.0.1' for localhost through TCP.
+        'PORT': '',                      # Set to empty string for default.
+    },
+     'settings': {
+        'NAME': os.path.join(DB_ROOT, 'settings.sqlite3.db'), 
+        'ENGINE': 'django.db.backends.sqlite3',
+        'USER': '',
+        'PASSWORD': '',
+        'HOST': '',                      # Empty for localhost through domain sockets or '127.0.0.1' for localhost through TCP.
+        'PORT': '',          
+    },
+     'game-data': {
+        'NAME': os.path.join(DB_ROOT, 'game-data.sqlite3.db'), 
+        'ENGINE': 'django.db.backends.sqlite3',
+        'USER': '',
+        'PASSWORD': '',
+        'HOST': '',                      # Empty for localhost through domain sockets or '127.0.0.1' for localhost through TCP.
+        'PORT': '',          
+    }
+}
+```
+In the example above I have four databases set up.  The one in the dictionary is referring to the 'settings' section of the dictionary which can be changed to select a different database engine, if desired.  See [the Django documentation](https://docs.djangoproject.com/en/1.7/ref/databases/) for more information.
 
 The rest of the model syntax is purely in accord with the Django documentation on models.  Remember you have to invoke "python manage.py syncdb" from the command line before your database tables are created in accordance with standard Django conventions.
 
