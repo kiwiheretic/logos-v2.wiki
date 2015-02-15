@@ -123,7 +123,7 @@ If you want your command to be used only if the user has a certain permission th
 
 In the above example 'kick_user' room permission is needed in order for the user to be allowed to invoke the following function and the user must specifically have this permission for the room to which it is applied.  The 'warn_user' is a network permission and is room independent.
 
-The regex's need to define a (?P&lt;room&gt;...) named group if the permission is determined by another parameter on the user command line.  If this parameter is missing it will be presumed to be acting on the current room.
+The regex's need to define a (?P&lt;room&gt;...) named group if the permission is determined by another parameter on the user command line.  If this parameter is missing it will be presumed to be acting in the room that this command was issued in.
 
 ### Declaring Persistent Data for your Plugin ###
 
