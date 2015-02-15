@@ -75,11 +75,6 @@ class RoomPermissions(models.Model):
 
 That's pretty much all there is to declaring a permission.  You would just add it to the list on one of those model classes.  You will need to run **python manage.py syncdb**, from the shell, before your permission will be written to the database.
 
-
-***
-**This following section is now deprecated.  See below on how to use logos decorators instead.**
-***
-
 To act on a network permission you add the following to your plugin:
 
 ```python 
@@ -100,12 +95,9 @@ or to act on a room permission...
 
 One more thing, if is_authorised(...) is passed an invalid permission identifier then one of the asserts will fail inside this method and raise an AssertError.  Maybe at a future time I will raise a proper exception for it.
 
-***
-**End deprecated section**
-***
 ### Using Authorisation Decorators ###
 
-If you want your command to be used only if the user has a certain permission then you can use either of these two decorators: @irc_room_permission_required('&lt;permission&gt;') or @irc_network_permission_required('&lt;permission&gt;').  Here are some examples given below:
+~~If you want your command to be used only if the user has a certain permission then you can use either of these two decorators: @irc_room_permission_required('&lt;permission&gt;') or @irc_network_permission_required('&lt;permission&gt;').  Here are some examples given below:~~
 
 ```python
     from bot.logos_decorators import irc_room_permission_required, \
@@ -124,7 +116,9 @@ If you want your command to be used only if the user has a certain permission th
         self.kick(chan, kick_nick, reason=reason)
 ```
 
-In the above example 'kick_user' room permission is needed in order for the user to be allowed to invoke the following function and the user must specifically have this permission for the room to which it is applied.  The 'warn_user' is a network permission and is room independent.
+~~In the above example 'kick_user' room permission is needed in order for the user to be allowed to invoke the following function and the user must specifically have this permission for the room to which it is applied.  The 'warn_user' is a network permission and is room independent.~~
+
+These decorators cannot work in their current form.  It was a design blunder.  There is no way to pass a room name that was passed from a regex into the decorator so its a failed attempt to make the authorisation code less repetitive.
 
 ### Declaring Persistent Data for your Plugin ###
 
