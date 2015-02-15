@@ -105,7 +105,7 @@ One more thing, if is_authorised(...) is passed an invalid permission identifier
 ***
 ### Using Authorisation Decorators ###
 
-If you want your command to be used only if the user has a certain permission then you can use either of these two decorators: @irc_room_permission_required('<permission>') or @irc_network_permission_required('<permission>').  Here are some examples given below:
+If you want your command to be used only if the user has a certain permission then you can use either of these two decorators: @irc_room_permission_required('&lt;permission&gt;') or @irc_network_permission_required('&lt;permission&gt;').  Here are some examples given below:
 
 ```python
     @irc_network_permission_required('warn_user')
