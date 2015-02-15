@@ -126,6 +126,21 @@ If you want your command to be used only if the user has a certain permission th
 
 In the above example 'kick_user' room permission is needed in order for the user to be allowed to invoke the following function and the user must specifically have this permission for the room to which it is applied.  The 'warn_user' is a network permission and is room independent.
 
+### Declaring Persistent Data for your Plugin ###
+
+You can define your own database tables using the Django models conventions.  These should be declared in a models.py file in your plugin folder.  The only caveat is that they must declare an app label that is defined as "logos".  See this example below for a hypothetical room management plugin for handling IRC bans.
+
+```python
+from django.db import models
+
+class NickBans(models.Model):
+    nick = models.TextField()
+    ban_reason = models.TextField(null=True, blank=True)
+    class Meta:
+        app_label = 'logos'
+```
+
+The rest of the model syntax is purely in accord with the Django documentation on models.
 
 ### Enabling your Plugin ###
 
