@@ -140,7 +140,7 @@ class NickBans(models.Model):
         app_label = 'logos'
 ```
 
-The rest of the model syntax is purely in accord with the Django documentation on models.
+The rest of the model syntax is purely in accord with the Django documentation on models.  Remember you have to invoke "python manage.py syncdb" from the command line before your database tables are created in accordance with standard Django conventions.
 
 ### Enabling your Plugin ###
 
