@@ -116,8 +116,9 @@ If you want your command to be used only if the user has a certain permission th
     @irc_room_permission_required('kick_user')
     def kick_baddie(self, regex, chan, nick, **kwargs):
         kick_nick = regex.group('nick').lower()
+        room = regex.group('room')
         reason = "You're a bad person" 
-        self.kick(chan, kick_nick, reason=reason)
+        self.kick(room, kick_nick, reason=reason)
 ```
 
 In the above example 'kick_user' room permission is needed in order for the user to be allowed to invoke the following function and the user must specifically have this permission for the room to which it is applied.  The 'warn_user' is a network permission and is room independent.
