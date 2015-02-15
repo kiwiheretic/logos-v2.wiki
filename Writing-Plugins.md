@@ -108,6 +108,9 @@ One more thing, if is_authorised(...) is passed an invalid permission identifier
 If you want your command to be used only if the user has a certain permission then you can use either of these two decorators: @irc_room_permission_required('&lt;permission&gt;') or @irc_network_permission_required('&lt;permission&gt;').  Here are some examples given below:
 
 ```python
+    from bot.logos_decorators import irc_room_permission_required, \
+       irc_network_permission_required
+
     @irc_network_permission_required('warn_user')
     def warn(self, regex, chan, nick, **kwargs):
         bad_nick = regex.group('nick').lower()
