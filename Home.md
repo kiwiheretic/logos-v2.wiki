@@ -127,16 +127,16 @@ kiwiheretic (at) myself (dot) com
 
 * Rewrite the authentication system.
   * Completed in commit ebce99d625be95dfa66d2f18095aae2f66afaae9.  The authentication system now uses Django authentication with Guardian permissions.
-  * Make usernames (nicks) [case independent](http://blog.shopfiber.com/?p=220) in the database.
+  * Make usernames (nicks) [case independent](http://blog.shopfiber.com/?p=220) in the database. [commit e30bfd31]
 * mIRC Colours
   * Make configurable mIRC colours for bible verses from web interface (in progress)
   * Make configurable mIRC colours for bible verses from private window in IRC
 * Plugin System Improvement
-  * Create a mechanism for activating or deactivating plugins on a per room basis.  This should have an "enable_plugins" permission in the permission system.  **[Testing, committed commit [b0f7978](https://github.com/kiwiheretic/logos-v2/commit/b0f7978087603b4b8375ad99ae1035f82c430737)]**
+  * Create a mechanism for activating or deactivating plugins on a per room basis.  This should have an "enable_plugins" permission in the permission system.  **[commit b0f7978](https://github.com/kiwiheretic/logos-v2/commit/b0f7978087603b4b8375ad99ae1035f82c430737)]**
   * Design a way of keeping plugin commands from clobbering one another or one plugin from hiding commands from another plugin with a command having the same regex.  **[Testing, commit [b842080](https://github.com/kiwiheretic/logos-v2/commit/b842080fc944c5d3f999da549be32782317da00a)]**
   * Write room management IRC bot plugin
   * Add [wordpress functionality](https://python-wordpress-xmlrpc.readthedocs.org/en/latest/ref/wordpress.html) to a bot plugin.
-  * Make the plugin system more modular.  Preferably each should be in its own folder within the plugin folder.
+  * Make the plugin system more modular.  Preferably each should be in its own folder within the plugin folder [completed commit a059f14].
   * Add web page configuration capability to plugin system.
   * Design a web page for fast and easy web scraping addon creation using a web wizard.  Kind of a "design your own plugin" web wizard.
 * Write a web page to perform bot functions (like join, part rooms)
