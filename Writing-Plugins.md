@@ -200,7 +200,7 @@ In the example above I have four databases set up.  The one in the dictionary is
 
 The rest of the model syntax is purely in accord with the Django documentation on models.  Remember you have to invoke "python manage.py syncdb" from the command line before your database tables are created in accordance with standard Django conventions.
 
-One simple example of this is the _url_catcher_ plugin.  This simply captures all urls it sees and puts them into a database.  The url database table is defined in models.py in the same folder.
+One simple, but complete, example of this is the _url_catcher_ plugin.  This simply captures all urls it sees and puts them into a database.  The url database table is defined in [models.py](https://github.com/kiwiheretic/logos-v2/blob/master/plugins/url_catcher/models.py) in the url_catcher plugin folder.
 
 ```python
 from django.db import models
