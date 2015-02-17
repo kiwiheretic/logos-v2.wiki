@@ -140,7 +140,7 @@ class RoomMgmtCommands(Plugin):
 
 ### Declaring Persistent Data for your Plugin ###
 
-You can define your own database tables using the Django models conventions.  These should be declared in a models.py file in your plugin folder.  The only caveat is that they must declare an app label that is defined as "logos" (see example below).  **Don't forget to do this!! It might seem to work for some things and will mysteriously fail some time later with a hard to track down bug because you forgot to add the app_label.**  See this example below for a hypothetical room management plugin for handling IRC bans.
+You can define your own database tables using the [Django models conventions](https://docs.djangoproject.com/en/1.7/#the-model-layer).  These should be declared in a models.py file in your plugin folder.  The only caveat is that they must declare an app label that is defined as "logos" (see example below).  **Don't forget to do this!! It might seem to work for some things and will mysteriously fail some time later with a hard to track down bug because you forgot to add the app_label.**  See this example below for a hypothetical room management plugin for handling IRC bans.
 
 ```python
 from django.db import models
