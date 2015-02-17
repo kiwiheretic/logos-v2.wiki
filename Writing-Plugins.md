@@ -200,6 +200,22 @@ In the example above I have four databases set up.  The one in the dictionary is
 
 The rest of the model syntax is purely in accord with the Django documentation on models.  Remember you have to invoke "python manage.py syncdb" from the command line before your database tables are created in accordance with standard Django conventions.
 
+One simple example of this is the _url_catcher_ plugin.  This simply captures all urls it sees and puts them into a database.  The url database table is defined in models.py in the same folder.
+
+```python
+from django.db import models
+
+class CapturedUrls(models.Model):
+    timestamp = models.DateTimeField(auto_now_add=True)
+    nick = models.CharField(max_length=90)
+    room = models.CharField(max_length=60)
+    url = models.CharField(max_length=200)
+    class Meta:
+        app_label = 'logos'
+```
+
+The actual plugin itself can be [seen on GitHub repository](https://github.com/kiwiheretic/logos-v2/blob/master/plugins/url_catcher/plugin.py).  Its a fairly basic and simple plugin to learn from.
+
 ### Enabling your Plugin ###
 
 Before your plugin will do anything you have to enable it.  The line ...
