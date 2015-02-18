@@ -251,6 +251,6 @@ You should see your plugin enabled at both the network and the room you are test
 
 ### Common errors while developing plugins ###
 
-**ERROR ImportError: No module named my_plugin.plugin**
+**ERROR ImportError: No module named &#42;.plugin**
 
-This is probably due to a missing __init__.py file in your plugin folder.  Simply create an empty file with this name and put it into your plugin folder.
+The above error would occur with whatever your plugin name is replacing the asterix in the error message above.   This is probably due to a missing &#95;&#95;init&#95;&#95;.py file in your plugin folder.  Simply create an empty file with this name and put it into your plugin folder.
