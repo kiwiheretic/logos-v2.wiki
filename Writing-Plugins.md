@@ -251,6 +251,6 @@ You should see your plugin enabled at both the network and the room you are test
 
 ### Common errors while developing plugins ###
 
-**ERROR ImportError: No module named twitter.plugin**
+**ERROR ImportError: No module named my_plugin.plugin**
 
-This is probably due to a missing __init__.py file in the plugin folder.  Simply create an empty file with this name and put it into your plugin folder.
+This is probably due to a missing __init__.py file in your plugin folder.  Simply create an empty file with this name and put it into your plugin folder.
