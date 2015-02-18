@@ -248,3 +248,9 @@ This will enable the plugin to work in the room you specify above.  Always check
 <Logos2> *** End of List ***
 ```
 You should see your plugin enabled at both the network and the room you are testing in.
+
+### Common errors while developing plugins ###
+
+**ERROR ImportError: No module named twitter.plugin**
+
+This is probably due to a missing __init__.py file in the plugin folder.  Simply create an empty file with this name and put it into your plugin folder.
