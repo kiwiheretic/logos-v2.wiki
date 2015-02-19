@@ -1,7 +1,30 @@
-The new twitter plugin requires a bit of set up.  You need to supply some twitter information in the form of a json file which lives in the same folder as the twitter plugin (plugins\twitter).  You need the 'twitter_op', 'room_admin' or 'net_admin' permission to change the configuration of the twitter plugin with these following commands.
+## Preamble ##
 
+
+
+## Configuration ##
+
+The new twitter plugin requires a bit of set up.  You need to supply some twitter information in the form of a json file (called secrets.json) which lives in the same folder as the twitter plugin (plugins\twitter).  There is a secrets-dist.json file that you can, and should, use as a template.  You need the 'twitter_op', 'room_admin' or 'net_admin' permission to change the configuration of the twitter plugin with these following commands.  Here is a sample secrets.json file.  (This actually has invalid contents so don't use this.  I'll explain how to generate your own.)
+
+```
+{"consumer_key": "JHzzZA.....dfVV",
+"consumer_secret":"TqsPhye.....rHgBTJ",
+"access_token":"11115......rzI",
+"token_secret":"uD2ss....pMmtA"}
+```
+
+You need to change all these values.  To get these values you need to go to https://apps.twitter.com/ and login with your twitter account and create your own.  Click on the **Create New App** button and fill in some details.  none of these details on this page matter for the twitter plugin but are required for your twitter account.  After submitting this page you need to click on the **Keys and Access Tokens** tab, scroll to the bottom and click on **Create my access token** button.  This should give you all the information you need to cut and paste into your secrets.json file.
+
+
+## Commands ##
 **!add follow #channel @twitter_handle_to_follow**  
+
+Adds a twitter handle to follow in the given IRC channel
+
 **!remove follow #channel @twitter_handle_to_follow**  
+
+Removes a twitter handle from following in the given IRC channel
+
 
 
 
