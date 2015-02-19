@@ -218,8 +218,7 @@ The actual plugin itself can be [seen on GitHub repository](https://github.com/k
 
 ### Saving option data to database ###
 
-Sometimes you only want to save option data for your plugin and usually its overkill to create separate database tables for this.  For storing information that is room independent then you can use **set_global_option** or **get_global_option**.  If you envisage having different settings for different rooms then you can use **
-get_room_option** and **set_room_option**.  Here is a synopsis of what these methods look like and examples of their use.
+Sometimes you only want to save option data for your plugin and usually its overkill to create separate database tables for this.  For storing information that is room independent then you can use **set_global_option** or **get_global_option**.  If you envisage having different settings for different rooms then you can use **get_room_option** and **set_room_option**.  Here is a synopsis of what these methods look like and examples of their use.
 
 ```python
 def set_global_option(option, value):
