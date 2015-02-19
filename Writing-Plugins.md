@@ -216,6 +216,56 @@ class CapturedUrls(models.Model):
 
 The actual plugin itself can be [seen on GitHub repository](https://github.com/kiwiheretic/logos-v2/blob/master/plugins/url_catcher/plugin.py).  Its a fairly basic and simple plugin to learn from.
 
+### Saving option data to database ###
+
+Sometimes you only want to save option data for your plugin and usually its overkill to create separate database tables for this.  For storing information that is room independent then you can use **set_global_option** or **get_global_option**.  If you envisage having different settings for different rooms then you can use **
+get_room_option** and **set_room_option**.  Here is a synopsis of what these methods look like and examples of their use.
+
+```python
+def set_global_option(option, value):
+    """ Set a global option for a given plugin"""
+
+def get_global_option(option):
+    """ Get a global option for a given plugin"""
+
+def get_room_option(network, room, opt):
+    """ Get a room specific option for a given plugin"""
+
+def set_room_option(network, room, opt, value):
+    """ Set a room specific option for a given plugin"""
+```
+
+To use these you import the function names from logos.roomlib.  Normally you would just pass self.network as the network name.  Here is an example usage for setting the room trigger:
+
+```python
+    from logos.roomlib import set_room_option, get_room_option
+
+    @irc_room_permission_required('change_trigger')  
+    def set_trigger(self, regex, chan, nick, **kwargs):
+        # Command issued to bot to change the default activation
+        # character.
+        arg = regex.group(2)
+        room = regex.group('room')
+        set_room_option(self.network, room, \
+            'trigger', arg)  
+
+        self.msg(chan, "Trigger for room %s set to \"%s\"" % (ch,  arg))
+```
+
+For changing a network wide setting this is similar.  Here is an example in changing the private message window trigger:
+
+```python
+    from logos.roomlib import set_global_option, get_global_option
+
+    @irc_network_permission_required('change_pvt_trigger') 
+    def set_pvt_trigger(self, regex, chan, nick, **kwargs):
+            # Command issued to bot to change the default activation
+            # character.
+            arg = regex.group(1)
+            set_global_option('pvt-trigger', arg)
+            self.msg(chan, "Private window trigger set to \"%s\"" % (arg,))
+```
+
 ### Enabling your Plugin ###
 
 Before your plugin will do anything you have to enable it.  The line ...
