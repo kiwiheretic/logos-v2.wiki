@@ -20,6 +20,12 @@ You can change your own password later on with:
 ```
 Again this should be done in a private window to bot for security reasons.
 
+If you forget your password and need to reset it you can reset it from the shell like this:
+
+```
+$ python manage.py admin setpass <username> <password>
+```
+
 ## Adding Users ##
 
 You add users by using the command
