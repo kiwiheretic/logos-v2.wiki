@@ -18,7 +18,7 @@ You need to change all these values.  To get these values you need to go to http
 
 ## Commands ##
 
-**!set check time <seconds>**
+**!set check time &lt;seconds&gt;**
 
 Sets the timer on how often to check for new tweets.  Defaults to 60 seconds.  You probably want to set this to something more like 1 hour (3600 seconds) once you're satisfied its working properly.
 
