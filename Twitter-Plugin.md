@@ -20,7 +20,11 @@ You need to change all these values.  To get these values you need to go to http
 
 **!set check time &lt;seconds&gt;**
 
-Sets the timer on how often to check for new tweets.  Defaults to 60 seconds.  You probably want to set this to something more like 1 hour (3600 seconds) once you're satisfied its working properly.
+Needs 'net_admin' permission.  (Might change this in future.)  Sets the timer on how often to check for new tweets.  Defaults to 60 seconds.  You probably want to set this to something more like 1 hour (3600 seconds) once you're satisfied its working properly.
+
+**!set &lt;#room&gt; twitter display limit &lt;count&gt;**
+
+Needs 'twitter_op', 'room_admin', or 'net_admin' permissions.  Sets the numbers of tweets to display in a room each time the twitter timer expires.
 
 **!add follow #channel @twitter_handle_to_follow**  
 
@@ -33,5 +37,4 @@ Needs 'twitter_op', 'room_admin', or 'net_admin' permissions.  Removes a twitter
 **!pull tweets** 
 
 Used for testing your twitter feed primarily.  Will initiate a request for new tweets from Twitter without waiting for the timer.
-
 
