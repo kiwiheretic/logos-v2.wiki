@@ -304,6 +304,8 @@ You should see your plugin enabled at both the network and the room you are test
 
 The above error would occur with whatever your plugin name is replacing the asterix in the error message above.   This is probably due to a missing &#95;&#95;init&#95;&#95;.py file in your plugin folder.  Simply create an empty file with this name and put it into your plugin folder.
 
+It can also happen if you don't have all your package dependencies installed.  (That is imports within your plugin are failing.)
+
 **sre_constants.error: unbalanced parenthesis**
 
 This can be an obscure error because your plugin module is not necessarily mentioned in the backtrace.  Check that your regexes in self.commands have a ) for every ( in the regular expression string as this is usually the cause.
