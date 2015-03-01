@@ -4,7 +4,7 @@
 
 ## Configuration ##
 
-The new twitter plugin requires a bit of set up.  You need to supply some twitter information in the form of a json file (called secrets.json) which lives in the same folder as the twitter plugin (plugins\twitter).  There is a secrets-dist.json file that you can, and should, use as a template.  You need the 'twitter_op', 'room_admin' or 'net_admin' permission to change the configuration of the twitter plugin with these following commands.  Here is a sample secrets.json file.  (This actually has invalid contents so don't use this.  I'll explain how to generate your own.)
+The new twitter plugin requires a bit of set up.  You need to supply some twitter information in the form of a json file (called secrets.json) which lives in the same folder as the twitter plugin (plugins\twitter).  There is a secrets-dist.json file that you can, and should, use as a template.  Here is a sample secrets.json file.  (This actually has invalid contents so don't use this.  I'll explain how to generate your own.)
 
 ```
 {"consumer_key": "JHzzZA.....dfVV",
@@ -18,6 +18,14 @@ You need to change all these values.  To get these values you need to go to http
 
 ## Commands ##
 
+You need the 'twitter_op', 'room_admin' or 'net_admin' permission to use most of these twitter plugin commands:
+
+Remember to enable this plugin with:
+
+**!net enable plugin twitter**  
+**!enable plugin &lt;room&gt; twitter**  
+
+To set how often new tweets are polled use the following:  
 **!set check time &lt;seconds&gt;**
 
 Needs 'net_admin' permission.  (Might change this in future.)  Sets the timer on how often to check for new tweets.  Defaults to 60 seconds.  You probably want to set this to something more like 1 hour (3600 seconds) once you're satisfied its working properly.
