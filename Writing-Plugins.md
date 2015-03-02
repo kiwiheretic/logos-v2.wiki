@@ -274,7 +274,7 @@ Someone just logged into the logos bot.
 Someone just logged out of the bot or left IRC or left all rooms the bot was observing.
 * verse_lookup  
 Someone just used Logos to look up a bible verse.  The signal data includes the verses just looked up.
-* concordance_lookup  
+* verse_search  
 Someone just used Logos to perform a concordance search.  The signal data includes results of the concordance search just performed.
 
 To capture a signal in your plugin, say the _login_ signal, then you would include the following method in your plugin:
