@@ -303,6 +303,13 @@ defines your plugin.  The first word in the parenthesis (shown in this example a
 !enable plugin #<room> <plugin_id>
 ```
 
+If the name of your plugin was "my_plugin" and the name of your test room was #my-test-room this would be:
+
+```
+!net enable plugin my_plugin
+!enable plugin #my-test-room my_plugin
+```
+
 This will enable the plugin to work in the room you specify above.  Always check your plugin is enabled by issuing  *!list plugins*.
 
 ```
