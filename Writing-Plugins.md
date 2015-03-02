@@ -266,12 +266,25 @@ For changing a network wide setting this is similar.  Here is an example in chan
 ```
 ### Logos Signals (in development) ###
 
-Sometimes you might wish to be notified by a signal of an event from another plugin.  Here are the currently implemented events:
+The plugin architecture is designed so that plugins can be independent of each other and plugin authors shouldn't have to concern themselves whether another dependent plugin is loaded or not.  However, sometimes plugins will want to be notified of something happening in another plugin.  In order to keep everything sane I decided to implement this using signals.  An event in one plugin causes a signal to be emitted to any other interested plugins.  They capture this signal by declaring an _onSignal_ method in the plugin that wishes to receive the notification.  Here are the currently implemented events:
 
-* login
-* logout
-* verse_lookup
-* concordance_lookup
+* login  
+Someone just logged into the logos bot.
+* logout  
+Someone just logged out of the bot or left IRC or left all rooms the bot was observing.
+* verse_lookup  
+Someone just used Logos to look up a bible verse.  The signal data includes the verses just looked up.
+* concordance_lookup  
+Someone just used Logos to perform a concordance search.  The signal data includes results of the concordance search just performed.
+
+To capture a signal in your plugin, say the _login_ signal, then you would include the following method in your plugin:
+
+```python
+    def onSignal_login(self, source, data):
+         """ This method is called when someone is logged in """
+```
+
+Signal method names always begin with the identifier "onSignal_" and are followed by the name of the event.  In this case the "login" event is captured by the "onSignal_login" method inside your plugin.  The source is a variable which references the plugin class object that emitted the signal and the data is some information (usually a dictionary) of information pertaining to the login event.  For instance in this case _data_ is a dictionary of the following: {'nick':'the-irc-nick':'user':&lt;Django user object&gt;}.  It will, however, vary from event to event.
 
 (..more to come..)
 
