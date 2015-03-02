@@ -264,6 +264,16 @@ For changing a network wide setting this is similar.  Here is an example in chan
             set_global_option('pvt-trigger', arg)
             self.msg(chan, "Private window trigger set to \"%s\"" % (arg,))
 ```
+### Logos Signals (in development) ###
+
+Sometimes you might wish to be notified by a signal of an event from another plugin.  Here are the currently implemented events:
+
+* login
+* logout
+* verse_lookup
+* concordance_lookup
+
+(..more to come..)
 
 ### Enabling your Plugin ###
 
