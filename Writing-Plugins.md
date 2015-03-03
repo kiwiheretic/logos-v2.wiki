@@ -52,6 +52,19 @@ There are two methods you can add to your plugin.
 ```
 These two events are triggered when the bot enters or leaves a room.  There is one caveat.  If these methods are in a plugin that is disabled when the bot starts up these events will not be triggered.  They will instead be triggered when the plugin is enabled and disabled (even though the bot remains in the room at this time).  I decided against creating two new events _on_plugin_enable_ and _on_plugin_disable_ as this would complicate the life of the plugin writer and these existing join and part methods serve the same purpose (as least as far as I can tell).
 
+### Accessing other Bot Recorded Information ###
+
+There are a number of methods that are available in the plugin base class which might prove useful to the plugin author.  One of the problems that a plugin author might want to solve is keeping track of what nicks are in a room.  There is a base class function that already provides this.
+
+```python
+    def get_room_nicks(self, room):
+        """Get all nicks in a particular room"""
+        # This plugin returns a list of strings giving the nicks
+        # that are in the requested room.  eg. ['Fred','John', 'Harry'].
+```
+
+This will only work if the bot is in the room that nicks are requested for.  (In other words it doesn't work by magic.  There is no way that the bot can get information that an ordinary IRC user cannot.)
+
 ### Adding Custom Permissions ###
 
 To add custom permissions you need to add them to the [models.py](https://github.com/kiwiheretic/logos-v2/blob/master/logos/models.py) file under the models NetworkPermissions or RoomPermissions.
