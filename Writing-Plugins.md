@@ -44,13 +44,17 @@ In practice I don't think you will use these event methods a whole lot.  Normall
 
 ### When the Bot Joins or Leaves ###
 
-There are two methods you can add to your plugin.
+There are two methods you can add to your plugin.  They are called not only when the bot joins or leaves a room but also if the plugin is enabled or disabled for that room.  In other words enabling a plugin for the room is considered equivalent to joining the room for the first time (as far as the plugin is concerned).  I can't see any downside to this.  Even though the _userJoined_ and _userLeft_ events will not fire during the time a plugin is disabled the same information can be obtained used the Bot Information methods described in the next section.  
+
+The following methods are invoked, if present in the plugin class, whenever the bot joins or leaves a room (if the plugin is enabled) or whenever the plugin is enabled or disable for that room.
 ```
     def joined(self, chan):
-        """ Do any room initialisation here """
+        """ Invoked when the plugin is enabled or when the bot joins the room
+        (while the plugin is enabled).  Do any room initialisation here """
 
     def left(self, chan):
-        """ Do any room cleanup here """
+        """ Invoked when the plugin is disabled or when the bot leaves the room (providing the plugin is enabled)
+        Do any room cleanup here """
 ```
 These two events are triggered when the bot enters or leaves a room.  There is one caveat.  If these methods are in a plugin that is disabled when the bot starts up these events will not be triggered.  They will instead be triggered when the plugin is enabled and disabled (even though the bot remains in the room at this time).  
 
