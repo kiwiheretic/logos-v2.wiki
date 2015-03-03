@@ -30,7 +30,7 @@ The first parameter is the regex to match for this command, the second is the ca
 
 ### When the plugin is activated or deactivated on the network ###
 
-These methods are invoked if present in the plugin whenever the plugin is activated for the whole network.  For example, this might be useful for the stopping and starting of timers used by the plugin.  Especially if one timer is used to service all room functions.
+These methods are invoked if present in the plugin whenever the plugin is activated for the whole network.  (This means these methods are entirely optional.)  For example, this might be useful for the stopping and starting of timers used by the plugin.  Especially if one timer is used to service all room functions and not just a particular room.
 
 ```python
     def on_activate(self):
@@ -39,6 +39,8 @@ These methods are invoked if present in the plugin whenever the plugin is activa
     def on_deactivate(self):
         """ When this plugin is deactivated for the network """
 ```
+
+In practice I don't think you will use these event methods a whole lot.  Normally you only want to know when the bot is activated for a particular room.  See the next section for details.
 
 ### When the Bot Joins or Leaves ###
 
@@ -50,10 +52,31 @@ There are two methods you can add to your plugin.
     def left(self, chan):
         """ Do any room cleanup here """
 ```
-These two events are triggered when the bot enters or leaves a room.  There is one caveat.  If these methods are in a plugin that is disabled when the bot starts up these events will not be triggered.  They will instead be triggered when the plugin is enabled and disabled (even though the bot remains in the room at this time).  I decided against creating two new events _on_plugin_enable_ and _on_plugin_disable_ as this would complicate the life of the plugin writer and these existing join and part methods serve the same purpose (as least as far as I can tell).
+These two events are triggered when the bot enters or leaves a room.  There is one caveat.  If these methods are in a plugin that is disabled when the bot starts up these events will not be triggered.  They will instead be triggered when the plugin is enabled and disabled (even though the bot remains in the room at this time).  
 
-### Accessing other Bot Recorded Information ###
+### Accessing Bot Information ###
+__Finding all rooms the bot is in__  
+This is quite forward simply use the following base class method for the plugin.
 
+```python
+    def get_rooms(self):
+        """Get a list of all rooms the bot is in.  
+        Returns a python list of strings of room names.
+        eg. ['#thebot','#Testing','#TheClub']"""
+```
+__Finding the IRC hostname for a given nick__  
+
+Call the following base class method.  eg: self.get_host(nick)
+
+```python
+    def get_host(self, nick):
+        """Get the hostname for the specified nick.  Returns
+        a string specifying the hostname"""
+```
+
+__Note:__ All this information is acquired by performing an iterative _/whois_ on all nicks sequentially.  In a large room this can take several seconds and on a slow network in the order of minutes!!!  Therefore if _None_ is returned it may need to be checked for again in a short while.
+
+__Finding all nicks in a room__  
 There are a number of methods that are available in the plugin base class which might prove useful to the plugin author.  One of the problems that a plugin author might want to solve is keeping track of what nicks are in a room.  There is a base class function that already provides this.
 
 ```python
