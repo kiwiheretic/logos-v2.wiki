@@ -53,7 +53,8 @@ The following methods are invoked, if present in the plugin class, whenever the 
         (while the plugin is enabled).  Do any room initialisation here """
 
     def left(self, chan):
-        """ Invoked when the plugin is disabled or when the bot leaves the room (providing the plugin is enabled)
+        """ Invoked when the plugin is disabled or when the bot leaves the room  
+        (providing the plugin is enabled).
         Do any room cleanup here """
 ```
 These two events are triggered when the bot enters or leaves a room.  There is one caveat.  If these methods are in a plugin that is disabled when the bot starts up these events will not be triggered.  They will instead be triggered when the plugin is enabled and disabled (even though the bot remains in the room at this time).  
