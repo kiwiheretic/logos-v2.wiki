@@ -79,7 +79,7 @@ Call the following base class method.  eg: self.get_host(nick)
         a string specifying the hostname"""
 ```
 
-__Note:__ All this information is acquired by performing an iterative _/whois_ on all nicks sequentially.  In a large room this can take several seconds and on a slow network in the order of minutes!!!  Therefore if _None_ is returned it may need to be checked for again in a short while.
+__Note:__ All this information is acquired by performing an iterative ~~_/whois_~~ _/userhost_ on all nicks.  In a large room this can take several seconds and on a slow network in the order of minutes!!!  Therefore if _None_ is returned it may need to be checked for again in a short while.
 
 __Finding all nicks in a room__  
 There are a number of methods that are available in the plugin base class which might prove useful to the plugin author.  One of the problems that a plugin author might want to solve is keeping track of what nicks are in a room.  There is a base class function that already provides this.
