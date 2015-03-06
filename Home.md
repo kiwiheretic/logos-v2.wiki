@@ -24,7 +24,7 @@ In accordance with this there has been no attempt at adding threading (which wou
 
 ## Python 3? ##
 
-There is a long term goal to port this bot to Python 3.  However Twisted is not currently supported by Python 3 so usage of Twisted libraries would have to be dropped.  There is not much in the way of Asynchronous Networking libraries currently supported by Python 3.  Currently looking at the possibility of using [Asyncio Library](https://docs.python.org/3/library/asyncio.html) but this needs a lot of work.
+There is a long term goal to port this bot to Python 3.  However Twisted is not currently supported by Python 3 so usage of Twisted libraries could not be carried over.  There is not much in the way of Asynchronous Networking libraries currently supported by Python 3.  Currently looking at the possibility of using [Asyncio Library](https://docs.python.org/3/library/asyncio.html) but this needs a lot of work.
 
 ## Starting the Bot ##
 
