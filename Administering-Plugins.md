@@ -25,7 +25,7 @@ Plugins can be listed by typing .list plugins (assuming . is the room trigger)
 
 If you have **net_disable_plugins** or **net_admin** you can enable/disable plugins for entire IRC network.
 
-Use **net enable plugin &lt;plugin_name&gt;** or **net disable plugin &lt;plugin_name&gt;** to enable or disable  plugins respectively.
+Use **activate plugin &lt;plugin_name&gt;** or **deactivate plugin &lt;plugin_name&gt;** to enable or disable  plugins respectively.
 
 ### Enabling Plugins for Individual Rooms ###
 
