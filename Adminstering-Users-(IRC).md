@@ -1,4 +1,4 @@
-Once you have the **net_admin** permission ([assigned from the shell](https://github.com/kiwiheretic/logos-v2/wiki/Administering-users-from-shell)) you are able to perform most actions from IRC.  Note that the instructions on this page assume that the trigger has been set to ".".  
+Once you have the **bot_admin** permission ([assigned from the shell](https://github.com/kiwiheretic/logos-v2/wiki/Administering-users-from-shell)) you are able to perform most actions from IRC.  Note that the instructions on this page assume that the trigger has been set to ".".  
 
 ### Logging into Bot ###
 
@@ -6,7 +6,7 @@ Before you can issue the commands below you need to be logged into the bot with 
 
 ### Adding Users ###
 
-To add users you must have the **net_admin** permission.  Once you have it you can perform the following. 
+To add users you must have the **bot_admin** permission.  Once you have it you can perform the following. 
 ```
 .add user <nick> <email> <password>
 ```
@@ -39,12 +39,12 @@ Example:
 ```
 <Kiwiheretic> .list perms
 <Logos2> === Network Permissions ===
-<Logos2> net_admin, join_or_part_room, irc_cmd, set_pvt_version, change_pvt_trigger
+<Logos2> bot_admin, join_or_part_room, irc_cmd, set_pvt_version, change_pvt_trigger
 <Logos2> === Room Permissions ===
 <Logos2> room_admin, change_trigger, set_default_translation, set_verse_limits, set_greeting, can_speak, enable_plugins
 ```
 
-These are all the permission IDs for the different access to the bot.  There are two that are special: **net_admin** and **room_admin**.  The **net_admin** has every permission automatically.  The **room_admin** has every room permission for his assigned rooms.  **Note:  You must have _net_admin_ permission in order to assign permissions.  (I may later change this to include _room_admin_ permission for their selected rooms.)** 
+These are all the permission IDs for the different access to the bot.  There are two that are special: **bot_admin** and **room_admin**.  The **bot_admin** has every permission automatically.  The **room_admin** has every room permission for his assigned rooms.  **Note:  You must have _bot_admin_ permission in order to assign permissions.  (I may later change this to include _room_admin_ permission for their selected rooms.)** 
 
 To assign a permission, say _can_speak_, to user _fred_, in room #myroom, you would type:
 ```
@@ -67,7 +67,7 @@ For instance to remove _can_speak_ from fred type:
 
 ### Network permissions ###
 
-To assign a network permission you need to be a **net_admin**.  You just leave out the room parameter when you use the **.assign** command.  For example you would type:
+To assign a network permission you need to be a **bot_admin**.  You just leave out the room parameter when you use the **.assign** command.  For example you would type:
 ```
 .assign perm irc_cmd to fred 
 ```
@@ -77,9 +77,9 @@ The _irc_cmd_ allows fred to issue any IRC command as the bot.  For instance cha
 
 Some permissions are network wide, others are only applicable to a given room.  The later are called room permissions.  This is a list of currently implemented permissions with their permission identifiers and descriptions.
 
-* **net_admin** - (Network) Do anything at all with the bot
+* **bot_admin** - (Network) Do anything at all with the bot
 * **room_admin** - (Room) Perform any room function in your authorised room(s) with the bot
-* **net_disable_plugins** - (Network) Disable or enable plugins for use on a network.
+* **activate_plugins** - (Network) Activate or deactivate plugins for use on a network.
 * **enable_plugins** - (Room) Enable or disable a plugin for one of your authorised rooms.
 * **join_or_part_room** - (Network) Allow to join or part the bot to rooms 
 * **can_speak** - (Room) Can speak through the bot for a given room
