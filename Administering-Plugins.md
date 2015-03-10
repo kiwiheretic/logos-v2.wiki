@@ -1,4 +1,4 @@
-To enable or disable plugins you need to have at least **enable_plugins** permission for a given room.  **enable_plugins** allows for both enabling and disabling of plugins however a short plugin permission name was preferred.  If you have **room_admin** permission you have access to enable or disable plugins for your room.  If you have **net_admin** permission you have access to enable/disable plugins for any room.  These are higher permissions so they include the **enable_plugins** permission.
+To enable or disable plugins you need to have at least **activate_plugins** permission for a given room.  **activate_plugins** allows for both enabling and disabling of plugins however a short plugin permission name was preferred.  If you have **room_admin** permission you have access to enable or disable plugins for your room.  If you have **bot_admin** permission you have access to enable/disable plugins for any room.  These are higher permissions so they include the **activate_plugins** permission.
 
 ### Listing Plugins ###
 
@@ -23,7 +23,7 @@ Plugins can be listed by typing .list plugins (assuming . is the room trigger)
 
 ### Enabling/Disabling Plugins for Network ###
 
-If you have **net_disable_plugins** or **net_admin** you can enable/disable plugins for entire IRC network.
+If you have **activate_plugins** or **bot_admin** you can activate/deactivate plugins for entire IRC network.
 
 Use **activate plugin &lt;plugin_name&gt;** or **deactivate plugin &lt;plugin_name&gt;** to enable or disable  plugins respectively.
 
