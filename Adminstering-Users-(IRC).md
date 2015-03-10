@@ -73,6 +73,12 @@ To assign a network permission you need to be a **bot_admin**.  You just leave o
 ```
 The _irc_cmd_ allows fred to issue any IRC command as the bot.  For instance change the bot nick (which would change the bot's nick on all rooms on IRC).
 
+To remove the same permission from fred we would use:
+
+```
+.unassign perm irc_cmd from fred
+```
+
 ## Currently Implemented Permissions ##
 
 Some permissions are network wide, others are only applicable to a given room.  The later are called room permissions.  This is a list of currently implemented permissions with their permission identifiers and descriptions.
