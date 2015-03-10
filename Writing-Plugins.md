@@ -103,7 +103,7 @@ class NetworkPermissions(models.Model):
     network = models.TextField()
     class Meta:
         permissions = (
-            ('net_admin', 'Create user logins and assign permissions'),
+            ('bot_admin', 'Create user logins and assign permissions'),
             ('join_or_part_room', 'Join or part bot to rooms'),
             ('irc_cmd', 'Issue arbitrary command to bot'),
             ('set_pvt_version', 'Set bible version default in private chat window'),
