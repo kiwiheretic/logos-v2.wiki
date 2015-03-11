@@ -187,7 +187,7 @@ class RoomMgmtCommands(Plugin):
 
         self.commands = ( \
             (r'warn\s+(?P<nick>\S*)', self.warn, "Warn a user"),
-            (r'kick\s+(?P<room>#[a-zA-z0-9-]+)\s+(?P<nick>\S*)', self.kick_baddie, "Kick user from room"),
+            (r'kick\s+(?P<room>#[a-zA-Z0-9-]+)\s+(?P<nick>\S*)', self.kick_baddie, "Kick user from room"),
         )
 ```
 
