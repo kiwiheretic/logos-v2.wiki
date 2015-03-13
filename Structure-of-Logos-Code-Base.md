@@ -8,6 +8,6 @@ _IRCFactory_ and _IRCBot_ are simply subclasses of the Twisted client factory an
 
 A quick note to clear up any confusion.  The _plugins_ attribute of _IRCBot_ is simply a reference to a single _pluginDespatcher_ object.  It is not really a list of plugins.  That role is relegated to the _pluginDespatcher_ class itself.  Therefore this attribute is badly named and should really be renamed at some point for code clarity.
 
-_NicksDB_ is an in-memory database of all the nicks the bot has collected and knows about.  This is essentially to remove the necessity of individual plugins from having to create and maintain their own nickname databases.
+_NicksDB_ is an in-memory "database" (probably better termed a python object containing a number of dictionaries) of all the nicks the bot has collected and knows about.  This is essentially to remove the necessity of individual plugins from having to create and maintain their own nickname databases.
 
-_AuthentictedUsers_ is a class that keeps track of all the users that are currently logged into the bot.
+_AuthenticatedUsers_ is a class that keeps track of all the users that are currently logged into the bot.
