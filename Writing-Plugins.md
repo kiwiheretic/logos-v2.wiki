@@ -28,7 +28,7 @@ class MyPlugin(Plugin):
 ```
 The first parameter is the regex to match for this command, the second is the callable to invoke when the regex is matched, and the third is help text that is printed when someone types !help <plugin-name>.  Notice that the callable "speak" is provided regex as its first parameter.  This is simply a python [regular expression match object](https://docs.python.org/2/library/re.html#match-objects).
 
-### When the plugin is activated or deactivated on the network (in development) ###
+### When the plugin is activated or deactivated on the network ###
 
 These methods are invoked if present in the plugin whenever the plugin is activated for the whole network.  (This means these methods are entirely optional.)  For example, this might be useful for the stopping and starting of timers used by the plugin.  Especially if one timer is used to service all room functions and not just a particular room.
 
