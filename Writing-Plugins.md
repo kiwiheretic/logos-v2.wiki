@@ -93,6 +93,24 @@ There are a number of methods that are available in the plugin base class which 
 
 This will only work if the bot is in the room that nicks are requested for.  (In other words it doesn't work by magic.  There is no way that the bot can get information that an ordinary IRC user cannot.)
 
+__Finding nick idle times (development)__  
+You can simply call the plugin base class method _self.get_nick_idle_times(nick)_.  This returns two values, the idle time in seconds and a datetime object for when the idle time was last checked.
+
+```python
+    def get_nick_idle_times(self, nick):
+        """ Get idle time and last time checked for a given nick.
+        Returns (idle_time, time_last_checked).  idle_time is an
+        integer and time_last_checked is a standard datetime object
+        in the UTC timezone. """
+```
+
+Another method _self.onIdleCheckCompleted()_ is called whenever a nick scan of idle times has been performed.  If your plugin declares this method it is invoked when an idle scan has completed.
+
+```python
+    def onIdleCheckCompleted(self):
+        """ This event is called whenever and idle check has been
+        completed for all the nicks the bot knows about."""
+```
 ### Adding Custom Permissions ###
 
 To add custom permissions you need to add them to the [models.py](https://github.com/kiwiheretic/logos-v2/blob/master/logos/models.py) file under the models NetworkPermissions or RoomPermissions.
