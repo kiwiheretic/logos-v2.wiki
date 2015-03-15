@@ -35,10 +35,17 @@ These methods are invoked if present in the plugin whenever the plugin is activa
 ```python
     def on_activate(self):
         """ When this plugin is activated for the network """
-
+        # stuff happens here
+        # ... somewhere in the code we would set success to True or False
+        # and reason to None or a string explaining why plugin couldn't activate.
+        
+        return (success, reason)
+        
     def on_deactivate(self):
         """ When this plugin is deactivated for the network """
 ```
+
+The on_activate method should return a tuple (or list) of two values.  If successful it should return (True, None) or (False, reason).  The reason is a string explaining why the plugin failed to activate.
 
 In practice I don't think you will use these event methods a whole lot.  Normally you only want to know when the bot is activated for a particular room.  See the next section for details.
 
