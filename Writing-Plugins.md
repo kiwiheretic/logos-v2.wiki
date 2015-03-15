@@ -111,6 +111,9 @@ Another method _self.onIdleCheckCompleted()_ is called whenever a nick scan of i
         """ This event is called whenever and idle check has been
         completed for all the nicks the bot knows about."""
 ```
+
+You would hook into this event's method if you wanted to know, for example, if certain nicks have been idle for a long time and take some action on that information.  Just checking the idle times with _self.get_nick_idle_times(nick)_ may not be sufficient as the person may have spoken in the room since then.  If you need to know that the idle times are current and are fully up to date then this is where you would write your code.
+
 ### Adding Custom Permissions ###
 
 To add custom permissions you need to add them to the [models.py](https://github.com/kiwiheretic/logos-v2/blob/master/logos/models.py) file under the models NetworkPermissions or RoomPermissions.
