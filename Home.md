@@ -42,8 +42,10 @@ Here is a summary of the options:
 * -p &lt;NickServ Password&gt; or --nick-password', the NickServ password if the bot nick is registered.
 * --engine-room &lt;#EngineRoom&gt; , the IRC room that to initially connect to.
 * --room-key &lt;Key&gt; , If the Engine Room has an IRC password to join it.
+* --startup-script &lt;path/to/script&gt; , Used to execute a script of IRC commands (in RFC1459 format) when the bot starts up.  (You probably don't need this.)
+* --monitor-idle-times , Used to allow the bot to monitor idle times of nicks in room by issuing successive /WHOIS commands.
 
-(**Note:** _We no longer need a password option on the command line and it is no longer used.  You should now create an admin user using the [manage.py shell commands](https://github.com/kiwiheretic/logos-v2/wiki/Administering-users-from-shell)_ )
+(**Note:** _We no longer need a bot password option, to access bot services, passed on the command line and it is no longer used.  You should now create an admin user using the [manage.py shell commands](https://github.com/kiwiheretic/logos-v2/wiki/Administering-users-from-shell)_ )
   
 To see all options type the following:
 ```
