@@ -28,12 +28,21 @@ In accordance with this there has been no attempt at adding threading (which wou
 
 There is a long term goal to port this bot to Python 3.  However Twisted is not currently supported by Python 3 so usage of Twisted libraries could not be carried over.  There is not much in the way of Asynchronous Networking libraries currently supported by Python 3.  Currently looking at the possibility of using [Asyncio Library](https://docs.python.org/3/library/asyncio.html) but this needs a lot of work.
 
-## Starting the Bot ##
+## Command line options (Starting the Bot) ##
 
 The minimal command line configuration to start the bot would look like the following: 
 ```
-$ python manage.py run_biblebot -s irc.server.net -n Logos --engine-room='#mybotcontrol' 
+$ python manage.py run_biblebot -s irc.server.net -n Logos --engine-room='#mycontrolroom' 
 ```
+Here is a summary of the options:
+
+* -s &lt;IRC-Server-Name&gt; or --server, specify the IRC server host name to connect to.
+* --port &lt;IRC Port&gt; if the bot is connecting to the IRC server on a port other than 6667.
+* -n &lt;IRC Nickname&gt; or --nickname, specify the IRC nickname that the bot should use.
+* -p &lt;NickServ Password&gt; or --nick-password', the NickServ password if the bot nick is registered.
+* --engine-room &lt;#EngineRoom&gt; , the IRC room that to initially connect to.
+* --room-key &lt;Key&gt; , If the Engine Room has an IRC password to join it.
+
 (**Note:** _We no longer need a password option on the command line and it is no longer used.  You should now create an admin user using the [manage.py shell commands](https://github.com/kiwiheretic/logos-v2/wiki/Administering-users-from-shell)_ )
   
 To see all options type the following:
