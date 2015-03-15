@@ -102,6 +102,8 @@ Taken from [this post](http://www.math.uiuc.edu/~gfrancis/illimath/windows/aszga
 
 * Fails to work properly on Undernet servers if bot nickname is greater than 12 characters.  The Undernet server silently truncates the name causing a whole lot of Twisted IRC events to not fire.
 
+* The bot leaks lots of memory after running for awhile.  This happens if _DEBUG = True_ is set in logos/settings.py file.  Here is the [reason it happens](https://docs.djangoproject.com/en/dev/faq/models/#why-is-django-leaking-memory).  Change it to _False_ to fix.
+
 ### Deployment instructions ###
 
 To be written .... (really, not that complicated though.)
