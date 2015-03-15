@@ -94,7 +94,7 @@ There are a number of methods that are available in the plugin base class which 
 This will only work if the bot is in the room that nicks are requested for.  (In other words it doesn't work by magic.  There is no way that the bot can get information that an ordinary IRC user cannot.)
 
 __Finding nick idle times (in development)__  
-(The bot needs to be started with the --monitor-idle-times command line option before idle nick times will be monitored.)  You can simply call the plugin base class method _self.get_nick_idle_times(nick)_.  This returns two values, the idle time in seconds and a datetime object for when the idle time was last checked.
+(The bot needs to be started with the --monitor-idle-times command line option before idle nick times will be monitored.)  You can simply call the plugin base class method _self.get_nick_idle_times(nick)_.  This returns two values, the idle time in seconds and a [python datetime object](https://docs.python.org/2/library/datetime.html) giving the time for when the idle time was last checked.
 
 ```python
     def get_nick_idle_times(self, nick):
