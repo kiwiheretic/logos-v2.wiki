@@ -117,7 +117,7 @@ Taken from [this post](http://www.math.uiuc.edu/~gfrancis/illimath/windows/aszga
 
 ### Deployment instructions ###
 
-To be written .... (really, not that complicated though.)
+To be written .... (really, not that complicated though. The [README.md](https://github.com/kiwiheretic/logos-v2/blob/master/README.md) file is currently the best place to start.)
 
 ### Contribution guidelines ###
 
