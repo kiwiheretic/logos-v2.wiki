@@ -2,7 +2,7 @@ Once you have the **bot_admin** permission ([assigned from the shell](https://gi
 
 ### Logging into Bot ###
 
-Before you can issue the commands below you need to be logged into the bot with the **!login &lt;password&gt;** command.  This requires that you currently are using the nick corresponding to the username that has been added to the database for this password.  (See **.add user** command below).  **It is highly recommended that you log into the bot in a private message so that you don't risk compromising the security of your login.**   
+Before you can issue the commands below you need to be logged into the bot with the **.login &lt;password&gt;** command.  This requires that you currently are using the nick corresponding to the username that has been added to the database for this password.  (See **.add user** command below).  **It is highly recommended that you log into the bot in a private message so that you don't risk compromising the security of your login.**   
 
 ### Adding Users ###
 
