@@ -15,7 +15,7 @@ See the [Django documentation](https://docs.djangoproject.com/en/1.7/ref/django-
 
 ## Adding Extra Pages to Website ##
 
-The web page side of it is very experimental and subject to change and rewriting.  Currently page links are added to the [Navigation template](https://github.com/kiwiheretic/logos-v2/blob/master/templates/base.html#L30).  Just add your new link to the list and it will show up as a new tab on the website.  Add your url to [urls.py](https://github.com/kiwiheretic/logos-v2/blob/master/logos/urls.py).  Nothing special about this and this is fully explained in the [urls.py django documentation](https://docs.djangoproject.com/en/1.7/topics/http/urls/).  Simply create your own view function and render your own template.  Pretty straightforward really.
+The web page side of it is very experimental and subject to change and rewriting.  Currently page links are added to the [base template](https://github.com/kiwiheretic/logos-v2/blob/master/templates/base.html#L31).  Just add your new link to the list and it will show up as a new tab on the website.  Add your url to [urls.py](https://github.com/kiwiheretic/logos-v2/blob/master/logos/urls.py).  Nothing special about this and this is fully explained in the [urls.py django documentation](https://docs.djangoproject.com/en/1.7/topics/http/urls/).  Simply create your own view function and render your own template.  Pretty straightforward really.
 
 For example in templates/base.html you would see something like:
 
