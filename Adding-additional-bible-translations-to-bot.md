@@ -110,4 +110,4 @@ python manage.py import
 ```
 
 This command may take some time to finish.  Good time to take a break and make a cup of coffee. ;-)
-That should be all there is to it.  The translation should appear in the list below by typing !versions from the IRC room.  (Remember to substitute ! for whatever your room trigger is set to.)
+That should be all there is to it.  The translation should appear in the list below by typing **!versions** from the IRC room.  (Remember to substitute ! for whatever your room trigger is set to.)
