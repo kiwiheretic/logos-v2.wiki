@@ -34,16 +34,24 @@ Usually only a few are shown to avoid flooding your screen.  To continue the lis
 -Logos- 191 Logos Notes 03-Oct-2015  
 -Logos- 189 Logos Notes 30-Sep-2015  
 -Logos- 187 Logos Notes 20-Sep-2015  
--Logos- 186 Logos Notes 25-Aug-2015```
+-Logos- 186 Logos Notes 25-Aug-2015
+```
 
 To read a particular note refer to it by its number:  
-```!notes read 187```    
+```!notes read 187 ```    
 *Example Output*  
-```<Logos> Bible Note:   ESV Psalms 1:1 Blessed is the man who walks not in the counsel of the wicked, nor stands in the way of sinners, nor sits in the seat of scoffers;  ESV Psalms 1:2 but his delight is in the law of the LORD, and on his law he meditates```
+
+```
+ Bible Note:   ESV Psalms 1:1 Blessed is the man who walks not in the counsel of the wicked, nor stands in the way of sinners, nor sits in the seat of scoffers;  
+ESV Psalms 1:2 but his delight is in the law of the LORD, and on his law he meditates
 ```
 
 To continue reading the note:  
 ```!notes read more```
 
 *Example Output*  
-```<Logos> day and night.  ESV Psalms 1:3 He is like a tree planted by streams of water that yields its fruit in its season, and its leaf does not wither. In all that he does, he prospers.   [1] ESV Proverbs 20:18 Plans are established by counsel; by wise```
+
+``` 
+day and night.  ESV Psalms 1:3 He is like a tree planted by streams of water that yields its fruit in its season, and its leaf does not wither. In all that he does, he prospers.   
+[1] ESV Proverbs 20:18 Plans are established by counsel; by wise
+```
