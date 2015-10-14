@@ -36,8 +36,8 @@ $ python manage.py run_biblebot -s irc.server.net -n Logos --engine-room='#mycon
 ```
 Here is a summary of the options:
 
-* -s &lt;IRC-Server-Name&gt; or --server, specify the IRC server host name to connect to.
-* --port &lt;IRC Port&gt; if the bot is connecting to the IRC server on a port other than 6667.
+* -s &lt;IRC-Server-Name&gt; or --server, specify the IRC server host name to connect to.  *(Recently added the ability to specify port number, ie: -s irc.server.net:6668, thus deprecating the --port option.  Also you can specify -s multiple times to connect to multiple IRC servers.  However you cannot currently specify different nicks, ie: different -n options,  for different IRC servers.)*
+* --port &lt;IRC Port&gt; if the bot is connecting to the IRC server on a port other than 6667.  *(deprecated)*
 * -n &lt;IRC Nickname&gt; or --nickname, specify the IRC nickname that the bot should use.
 * -p &lt;NickServ Password&gt; or --nick-password', the NickServ password if the bot nick is registered.
 * --engine-room &lt;#EngineRoom&gt; , the IRC room that to initially connect to.
