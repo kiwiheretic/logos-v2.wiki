@@ -71,19 +71,19 @@ __Finding all rooms the bot is in__
 This is quite forward simply use the following base class method for the plugin.
 
 ```python
-    def get_rooms(self):
-        """Get a list of all rooms the bot is in.  
-        Returns a python list of strings of room names.
-        eg. ['#thebot','#Testing','#TheClub']"""
+"""Get a list of all rooms the bot is in.  
+Returns a python list of strings of room names.
+eg. ['#thebot','#Testing','#TheClub']"""
+rooms = self.get_rooms()
 ```
 __Finding the IRC hostname for a given nick__  
 
 Call the following base class method.  eg: self.get_host(nick)
 
 ```python
-    def get_host(self, nick):
-        """Get the hostname for the specified nick.  Returns
-        a string specifying the hostname"""
+"""Get the hostname for the specified nick.  Returns
+a string specifying the hostname"""
+hostname = self.get_host(nick):
 ```
 
 __Note:__ All this information is acquired by performing an iterative ~~_/whois_~~ _/userhost_ on all nicks.  In a large room this can take several seconds and on a slow network in the order of minutes!!!  Therefore if _None_ is returned it may need to be checked for again in a short while.
@@ -92,10 +92,10 @@ __Finding all nicks in a room__
 There are a number of methods that are available in the plugin base class which might prove useful to the plugin author.  One of the problems that a plugin author might want to solve is keeping track of what nicks are in a room.  There is a base class function that already provides this.
 
 ```python
-    def get_room_nicks(self, room):
-        """Get all nicks in a particular room"""
-        # This plugin returns a list of strings giving the nicks
-        # that are in the requested room.  eg. ['Fred','John', 'Harry'].
+"""Get all nicks in a particular room"""
+# This method returns a list of strings giving the nicks
+# that are in the requested room.  eg. ['Fred','John', 'Harry'].
+all_nicks = self.get_room_nicks(room):
 ```
 
 This will only work if the bot is in the room that nicks are requested for.  (In other words it doesn't work by magic.  There is no way that the bot can get information that an ordinary IRC user cannot.)
@@ -104,14 +104,14 @@ __Finding nick idle times (in development)__
 (The bot needs to be started with the --monitor-idle-times command line option before idle nick times will be monitored.)  You can simply call the plugin base class method _self.get_nick_idle_times(nick)_.  This returns two values, the idle time in seconds and a [python datetime object](https://docs.python.org/2/library/datetime.html) giving the time for when the idle time was last checked.
 
 ```python
-    def get_nick_idle_times(self, nick):
-        """ Get idle time and last time checked for a given nick.
-        Returns (idle_time, time_last_checked).  idle_time is an
-        integer and time_last_checked is a standard datetime object
-        in the UTC timezone. """
+""" Get idle time and last time checked for a given nick.
+Returns (idle_time, time_last_checked).  idle_time is an
+integer and time_last_checked is a standard datetime object
+in the UTC timezone. """
+nick_idle_times = self.get_nick_idle_times(nick)
 ```
 
-Another method _self.onIdleCheckCompleted()_ is called whenever a nick scan of idle times has been performed.  If your plugin declares this method it is invoked when an idle scan has completed.
+A method, you can override in our base class, _self.onIdleCheckCompleted()_ is called whenever a nick scan of idle times has been performed.  If your plugin declares this method it is invoked when an idle scan has completed.
 
 ```python
     def onIdleCheckCompleted(self):
