@@ -1,7 +1,7 @@
 ## Logos NoteServ
 
 NoteServ is a note service accessible from the web application
-or by IRC commands to the bot.  Currently this is documenting just the IRC interface.
+or by IRC commands to the bot.  Currently this is documenting just the IRC interface.  To see documentation for the web interface visit my [wordpress site](https://biblebot.wordpress.com/cloud-notes/).
 As always I assume that your trigger is "!".  It may vary in your case.
 
 NoteServ is a logged in service, so you need to be logged into the bot for it to work.  
@@ -35,6 +35,12 @@ Usually only a few are shown to avoid flooding your screen.  To continue the lis
 -Logos- 189 Logos Notes 30-Sep-2015  
 -Logos- 187 Logos Notes 20-Sep-2015  
 -Logos- 186 Logos Notes 25-Aug-2015
+```
+
+You can change the title of a note with:
+
+```
+!notes title 187 My new note title
 ```
 
 To read a particular note refer to it by its number:  
