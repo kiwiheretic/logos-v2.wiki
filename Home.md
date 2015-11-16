@@ -31,11 +31,6 @@ There is a long term goal to port this bot to Python 3.  However Twisted is not 
 ## Command line options (Starting the Bot) ##
 
 The minimal command line configuration to start the bot would look like the following: 
-(deprecated)
-```
-$ python manage.py run_biblebot -s irc.server.net -n Logos --engine-room='#mycontrolroom' 
-```
-Changed to just *run_bot* to make bot more general purpose.  
 
 ```
 $ python manage.py run_bot -s irc.server.net -n Logos --engine-room='#mycontrolroom' 
@@ -63,7 +58,7 @@ $ python manage.py run_biblebot --help
 Currently ...
   * Twisted 14.0
   * Django 1.7
-  * Python 2.7
+  * Python 2.7 (Doesn't yet work on Python 3!!)
   * django-registration-redux 1.1
   * psutil 2.1.3
   * zope.interface 4.1.1
