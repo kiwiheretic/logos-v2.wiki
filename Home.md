@@ -31,8 +31,14 @@ There is a long term goal to port this bot to Python 3.  However Twisted is not 
 ## Command line options (Starting the Bot) ##
 
 The minimal command line configuration to start the bot would look like the following: 
+(deprecated)
 ```
 $ python manage.py run_biblebot -s irc.server.net -n Logos --engine-room='#mycontrolroom' 
+```
+Changed to just run_bot.py to make bot more general purpose.  
+
+```
+$ python manage.py run_bot -s irc.server.net -n Logos --engine-room='#mycontrolroom' 
 ```
 Here is a summary of the options:
 
