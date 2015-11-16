@@ -35,7 +35,7 @@ The minimal command line configuration to start the bot would look like the foll
 ```
 $ python manage.py run_biblebot -s irc.server.net -n Logos --engine-room='#mycontrolroom' 
 ```
-Changed to just run_bot.py to make bot more general purpose.  
+Changed to just *run_bot* to make bot more general purpose.  
 
 ```
 $ python manage.py run_bot -s irc.server.net -n Logos --engine-room='#mycontrolroom' 
