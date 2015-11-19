@@ -66,9 +66,40 @@ The following methods are invoked, if present in the plugin class, whenever the 
 ```
 These two events are triggered when the bot enters or leaves a room.  There is one caveat.  If these methods are in a plugin that is disabled when the bot starts up these events will not be triggered.  They will instead be triggered when the plugin is enabled and disabled (even though the bot remains in the room at this time).  
 
-### Accessing Bot Information ###
+### When a nick joins or leaves a room ###
+
+When a nick enters or leaves a room the bot is monitoring the following events will be triggered:
+
+```python
+    def userJoined(self, user, channel):
+        self.say(channel, "%s has just joined %s" % (user,channel))
+
+    def userLeft(self, user, channel):
+        self.say(channel, "%s has just left %s" % (user,channel))
+
+    def userQuit(self, user, quitMessage):
+        # The control room or engine room is often the room designated for notices
+        # and or messages if no other room is specified
+        self.say(self.control_room, "%s has just quit with message  %s" % (user,quitMessage))
+        
+```
+
+If you simply want to keep track of what nicks are in a room then the *get_room_nicks(room)* method may be sufficient and is described below in this page.
+
+### Tracking nick changes ###
+
+If you specifically want to know when a nick changes then you can use the following event:
+
+```python
+    def userRenamed(self, old, new):
+        self.notice(new, "You changed your nick from %s to %s" % (old, new))
+
+```
+### Accessing Room/Nick Information from Bot Database ###
 
 These are all base class methods of the Plugin class available for your use in writing your own plugin.
+This is a good place to check for nick and room information before you try to write extra plugin code yourself.  
+Make sure your "wheel" isn't here first before inventing it yourself.
 
 __Finding all rooms the bot is in__  
 This is quite forward simply use the following base class method for the plugin.
@@ -79,6 +110,17 @@ Returns a python list of strings of room names.
 eg. ['#thebot','#Testing','#TheClub']"""
 rooms = self.get_rooms()
 ```
+
+__Finding all rooms a nick is in__
+
+This doesn't find all rooms a nick is in over the entire network.  Just the
+rooms the bot itself is in that the nick is also in.
+
+```python
+"""This returns a list of strings, eg: [ "#myroom1", "#myroom2" ] """
+rooms = self.get_rooms_for_nick(nick)
+```
+
 __Finding the IRC hostname for a given nick__  
 
 Call the following base class method.  eg: self.get_host(nick)
@@ -89,7 +131,22 @@ a string specifying the hostname"""
 hostname = self.get_host(nick):
 ```
 
-__Note:__ All this information is acquired by performing an iterative ~~_/whois_~~ _/userhost_ on all nicks.  In a large room this can take several seconds and on a slow network in the order of minutes!!!  Therefore if _None_ is returned it may need to be checked for again in a short while.
+The only problem with this is that there can be a lag between seeing a 
+nick and being able to extract its host information from the network.
+Therefore the above method may return None in some circumstances.  If you
+wish to be notified when this information is available use the *userHosts* event.
+
+```python
+    def userHosts(self, nicklist):
+        """ Called when userhost info is available 
+"""
+        for nick, userhost in nicklist:
+            host = userhost.split('@')[1]
+
+```
+
+Notice the *nicklist* is a list of (nick, host) pairs where nick and host
+are strings.
 
 __Finding all nicks in a room__  
 There are a number of methods that are available in the plugin base class which might prove useful to the plugin author.  One of the problems that a plugin author might want to solve is keeping track of what nicks are in a room.  There is a base class function that already provides this.
@@ -112,7 +169,8 @@ To find out if a nick in a room has ops:
 op_status = self.get_op_status(nick, room)
 ```
 
-__Finding nick idle times (in development)__  
+### Finding nick idle times (in development) ###
+  
 (The bot needs to be started with the --monitor-idle-times command line option before idle nick times will be monitored.)  You can simply call the plugin base class method _self.get_nick_idle_times(nick)_.  This returns two values, the idle time in seconds and a [python datetime object](https://docs.python.org/2/library/datetime.html) giving the time for when the idle time was last checked.
 
 ```python
@@ -132,6 +190,8 @@ A method, you can override in our base class, _self.onIdleCheckCompleted()_ is c
 ```
 
 You would hook into this event's method if you wanted to know, for example, if certain nicks have been idle for a long time and take some action on that information.  Just checking the idle times with _self.get_nick_idle_times(nick)_ may not be sufficient as the person may have spoken in the room since then.  If you need to know that the idle times are current and are fully up to date then this method is where you would write your code.
+
+__Note:__ This information is acquired by performing an iterative ~~_/whois_~~ _/userhost_ on all nicks.  In a large room this can take several seconds and on a slow network in the order of minutes!!!  Therefore if _None_ is returned it may need to be checked for again in a short while.
 
 ### Adding Custom Permissions ###
 
