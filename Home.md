@@ -152,9 +152,9 @@ kiwiheretic (at) myself (dot) com
   * Create a mechanism for activating or deactivating plugins on a per room basis.  This should have an "enable_plugins" permission in the permission system.  **[commit b0f7978](https://github.com/kiwiheretic/logos-v2/commit/b0f7978087603b4b8375ad99ae1035f82c430737)]**
   * Design a way of keeping plugin commands from clobbering one another or one plugin from hiding commands from another plugin with a command having the same regex.  **[Testing, commit [b842080](https://github.com/kiwiheretic/logos-v2/commit/b842080fc944c5d3f999da549be32782317da00a)]**
   * Write room management IRC bot plugin
-  * Add [wordpress functionality](https://python-wordpress-xmlrpc.readthedocs.org/en/latest/ref/wordpress.html) to a bot plugin.
+  * ~~Add [wordpress functionality](https://python-wordpress-xmlrpc.readthedocs.org/en/latest/ref/wordpress.html) to a bot plugin.~~ (Superceded by NoteServ or Cloud Notes).
   * Make the plugin system more modular.  Preferably each should be in its own folder within the plugin folder [completed commit a059f14].
-  * Add web page configuration capability to plugin system.
+  * Add web page configuration capability to plugin system. (in progress.)
   * Design a web page for fast and easy web scraping addon creation using a web wizard.  Kind of a "design your own plugin" web wizard.
 * Write a web page to perform bot functions (like join, part rooms)
 * Be the first IRC bot to land on the moon ;)
@@ -163,7 +163,6 @@ kiwiheretic (at) myself (dot) com
 
 Sometimes it seems as though what might otherwise be a good idea starts to look impractical later on down the track.  I've listed some of these things here and maybe at some point in the future they will be revisited.
 
-* Rewrite the [internal web server](https://github.com/kiwiheretic/logos-v2/blob/master/bot/simple_webserver.py) to be more django-like and use the [django template system](https://docs.djangoproject.com/en/1.7/#the-template-layer).  _Do we really need a separate internal web server in the bot given that we already have an internal rpc server?  (Note this is entirely separate from the Django web server interface to the database.)_
 * Look at what's involved in making the blocking database calls asynchronous within Twisted.  I need to check to see if the django ORM can be used in a thread safe manner and therefore relegated to a separate thread.  (Rather complicated and involved I suspect for the sake of purity.  The reactor object is available to plugin authors and I think that is all that is needed.)
 * Look at what's involved in making the bot compatible with supybot plugins (if feasible).
 * Add command line option to allow bot to use SSL for IRC connections.  (Harder than what it looks and tends to break compatibility with Windows installs.)
