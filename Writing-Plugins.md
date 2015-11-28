@@ -28,6 +28,32 @@ class MyPlugin(Plugin):
 ```
 The first parameter is the regex to match for this command, the second is the callable to invoke when the regex is matched, and the third is help text that is printed when someone types !help <plugin-name>.  Notice that the callable "speak" is provided regex as its first parameter.  This is simply a python [regular expression match object](https://docs.python.org/2/library/re.html#match-objects).
 
+#### Last Resort Matches (Optional Reading) ####
+
+This is kind of an *esoteric* feature which for the vast majority of cases you 
+won't need to know or care about.  The basic idea is that if none of the normal commands
+match the last resort commands are checked (and only then)!
+
+If we add a last resort command to the above example it might look something
+like this:
+
+```python
+class MyPlugin(Plugin):
+    plugin = ("my_plugin", "Simple Demo Plugin")
+
+    def __init__(self):
+        self.commands = ((r"help", self.help, "Prints this help" ),
+                        (r"(\w+) (.*)", self.special_command, "Execute a special command", "LastResortMatch")
+                        (r"speak (?P<room>#\w+) (?P<spoken_text>.*)", self.speak, "Causes the bot to speak to room"))
+
+```
+
+This is therefore useful if you want to create a bot command not invoked by the usual prefix.  Note the
+extra option "LastResortMatch" part of the same tuple.  This is to prevent the use of ambiguity checking on these commands
+as they generally can potentially match several other commands as well.  (In the example above if the user typed:
+"!speak #room Hi!" it would also, erroneously, match our special command, which is not what we want.)
+Thus these only match as a last resort.
+
 ### When the plugin is activated or deactivated on the network ###
 
 These methods are invoked if present in the plugin whenever the plugin is activated for the whole network.  (This means these methods are entirely optional.)  For example, this might be useful for the stopping and starting of timers used by the plugin.  Especially if one timer is used to service all room functions and not just a particular room.
