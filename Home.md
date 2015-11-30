@@ -16,7 +16,7 @@ Other than that the design philosophy pretty much adopts Twisted philosophy for 
 
 In accordance with this there has been no attempt at adding threading (which would only complicate things and make the code harder to debug).  However if plugin authors want to use threading, and feel their plugin needs it to,  say, work around some blocking problem, then the Twisted threading features are available to them.
 
-### Why did you use a blocky Django ORM inside Twisted ###
+### Why did you use a blocky Django ORM inside Twisted? ###
 
 Basically because I am lazy and I didn't want to make my life unnecessarily hard.  I know this is technically wrong and there is a performance penalty for doing that but the code is so much easier to write, follow and understand
 if I don't try and make everything asynchronous.  In my book, code readability counts!!  In practice, IRC networks are
