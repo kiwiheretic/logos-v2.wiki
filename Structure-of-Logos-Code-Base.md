@@ -3,12 +3,12 @@
 There is a certain layout to the code base and for the most part it follows the typical Django project
 layout.  The main folders at a glance:
 
-* logos/ - This is the principle django project, starts the bot, etc.
+* logos/ - This is the principle django project, contains [settings.py](https://docs.djangoproject.com/en/1.7/topics/settings/), and starts the bot, etc.
 * bibles/ - contains all the text files for importing into database, used by *bibleapp*.
 * bibleapp/ - django app for the bible part of the bot
 * cloud_notes/ - django app for the cloud notes web and bot app
 * cloud_memos/ - django app for the cloud memos web and bot app
-* pybb/ - django forum app that is pretty basic from the pybb open source project
+* pybb/ - django forum app that is pretty basic from the [pybb open source project](https://pythonhosted.org/pybb/)
 * room_manage/ - django web and bot app for IRC room management (in development)
 * assets/ - css and js for the web pages
 * vendor/ - not currently used, was testing *codemirror* project
