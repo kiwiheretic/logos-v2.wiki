@@ -1,12 +1,5 @@
 Welcome to the logos-v2 wiki!
 
-## Other Pages ##
-
-* [Administering Users (shell)](https://github.com/kiwiheretic/logos-v2/wiki/Administering-users-from-shell)
-* [Administering Users (IRC)](https://github.com/kiwiheretic/logos-v2/wiki/Adminstering-Users-(IRC))
-* [Administering Plugins](https://github.com/kiwiheretic/logos-v2/wiki/Administering-Plugins)
-* [Logos Code Walkthrough](https://github.com/kiwiheretic/logos-v2/wiki/Structure-of-Logos-Code-Base)
-
 ## Preamble ##
 
 This is where I add any development notes.  Such information such as how to use and extend this bot can be found here.  Note that any relevant documentation, that is available elsewhere, is hyper-linked into this document and should be used to supplement content in this wiki.
@@ -23,6 +16,11 @@ Other than that the design philosophy pretty much adopts Twisted philosophy for 
 
 In accordance with this there has been no attempt at adding threading (which would only complicate things and make the code harder to debug).  However if plugin authors want to use threading, and feel their plugin needs it to,  say, work around some blocking problem, then the Twisted threading features are available to them.
 
+### Why did you use a blocky Django ORM inside Twisted ###
+
+Basically because I am lazy and I didn't want to make my life unnecessarily hard.  I know this is technically wrong and there is a performance penalty for doing that but the code is so much easier to write, follow and understand
+if I don't try and make everything asynchronous.  In my book, code readability counts!!  In practice, IRC networks are
+so laggy they dwarf any small amount of performance losses caused by ORM blocking calls. 
 
 ### Will this project eventually support Python 3? ###
 
@@ -166,3 +164,10 @@ Sometimes it seems as though what might otherwise be a good idea starts to look 
 * Look at what's involved in making the blocking database calls asynchronous within Twisted.  I need to check to see if the django ORM can be used in a thread safe manner and therefore relegated to a separate thread.  (Rather complicated and involved I suspect for the sake of purity.  The reactor object is available to plugin authors and I think that is all that is needed.)
 * Look at what's involved in making the bot compatible with supybot plugins (if feasible).
 * Add command line option to allow bot to use SSL for IRC connections.  (Harder than what it looks and tends to break compatibility with Windows installs.)
+
+## Other Pages ##
+
+* [Administering Users (shell)](https://github.com/kiwiheretic/logos-v2/wiki/Administering-users-from-shell)
+* [Administering Users (IRC)](https://github.com/kiwiheretic/logos-v2/wiki/Adminstering-Users-(IRC))
+* [Administering Plugins](https://github.com/kiwiheretic/logos-v2/wiki/Administering-Plugins)
+* [Logos Code Walkthrough](https://github.com/kiwiheretic/logos-v2/wiki/Structure-of-Logos-Code-Base)
