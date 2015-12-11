@@ -195,6 +195,20 @@ To find out if a nick in a room has ops:
 op_status = self.get_op_status(nick, room)
 ```
 
+### Checking plugin is enabled in a specific room ###
+
+Sometime we wish to have a plugin act in any room in which it is enabled.
+To do this use the method _is_plugin_enabled_.  To scan all rooms like this
+you would write:
+
+```python
+rooms = self.get_rooms()
+for room in rooms:
+    if self.is_plugin_enabled(room):
+	    # Do something in this room
+```
+
+
 ### Finding nick idle times (in development) ###
   
 (The bot needs to be started with the --monitor-idle-times command line option before idle nick times will be monitored.)  You can simply call the plugin base class method _self.get_nick_idle_times(nick)_.  This returns two values, the idle time in seconds and a [python datetime object](https://docs.python.org/2/library/datetime.html) giving the time for when the idle time was last checked.
