@@ -52,6 +52,36 @@ To see all options type the following:
 $ python manage.py run_bot --help
 ```
 
+### Running the Web Application ###
+
+For development its simply:
+
+$ python manage.py runserver
+
+I run the web application on my production webserver using uWSGI.  My setup is as follows:
+
+```bash
+#!/bin/bash
+# Note --http should be used if pointing a browser directly
+# to this socket.  Otherwise if upstream from nginx use --socket
+source $HOME/venvs/logos-v2/bin/activate
+uwsgi --chdir=/home/splat/logos-v2-chatopia \
+    --module=logos.wsgi:application \
+    --env DJANGO_SETTINGS_MODULE=logos.settings \
+    --master --pidfile=/tmp/logos.chatopia.net.pid \
+    --http-socket=127.0.0.1:9299 \
+    --processes=2 \
+    --static-map /static=/home/splat/logos-v2-chatopia/assets \
+    --chmod-socket=666 \
+    --harakiri=20 \
+    --max-requests=5000 \
+    --vacuum \
+    --daemonize=/home/splat/logs/logos.chatopia.pw.log # background the process
+
+```
+
+Replace the parameters map with your path to the logos project on your system with /assets appended to it.
+
 ### Package Dependencies ###
 
 Currently ...
