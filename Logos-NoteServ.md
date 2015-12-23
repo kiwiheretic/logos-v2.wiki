@@ -1,5 +1,15 @@
 ## Logos NoteServ
 
+### Admin ###
+
+When installing this app for a system with existing users the administrator needs to run the commands:
+
+```bash
+$ python manage.py memos initdb
+```
+
+This command is idempotent.
+### Commands ###
 NoteServ is a note service accessible from the web application
 or by IRC commands to the bot.  Currently this is documenting just the IRC interface.  To see documentation for the web interface visit my [wordpress site](https://biblebot.wordpress.com/cloud-notes/).
 As always I assume that your trigger is "!".  It may vary in your case.
