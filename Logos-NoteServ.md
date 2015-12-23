@@ -5,7 +5,7 @@
 When installing this app for a system with existing users the administrator needs to run the commands:
 
 ```bash
-$ python manage.py memos initdb
+$ python manage.py notes initdb
 ```
 
 This command is idempotent.
