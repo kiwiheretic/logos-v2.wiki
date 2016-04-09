@@ -36,10 +36,14 @@ $ python manage.py run_bot -s irc.server.net -n Logos --engine-room='#mycontrolr
 ```
 Here is a summary of the options:
 
+* -s or --server excepts parameters in the following format.
+The parameter may simply be a server name like 'irc.rizon.net'
+Alternatively it is a series of key:value pairs separated by / characters.  
+The current keys are:  network, port, control, nick, and nickserv.  Examples would be "-s network:irc.rizon.net/port:6667/nick:myBot/nickserv:mypassword".  The network key name is optional and may be ommitted.  For instance "-s irc.rizon.net/port:6667/nick:myBot/nickserv:mypassword". The only required option is the network name.  All parameters on for this argument override the parameters specified by other command line options (eg: -port ).   
 * -s &lt;IRC-Server-Name&gt; or --server, specify the IRC server host name to connect to.  *(Recently added the ability to specify port number, ie: -s irc.server.net:6668, thus deprecating the --port option.  Also you can specify -s multiple times to connect to multiple IRC servers.  However you cannot currently specify different nicks, ie: different -n options,  for different IRC servers.)*
 * --port &lt;IRC Port&gt; if the bot is connecting to the IRC server on a port other than 6667.  *(deprecated)*
 * -n &lt;IRC Nickname&gt; or --nickname, specify the IRC nickname that the bot should use.
-* -p &lt;NickServ Password&gt; or --nick-password', the NickServ password if the bot nick is registered.
+* -p &lt;NickServ Password&gt; or --nick-password, the NickServ password if the bot nick is registered.
 * --engine-room &lt;#EngineRoom&gt; , the IRC room that to initially connect to.
 * --room-key &lt;Key&gt; , If the Engine Room has an IRC password to join it.
 * --startup-script &lt;path/to/script&gt; , Used to execute a script of IRC commands (in RFC1459 format) when the bot starts up.  (You probably don't need this.)
