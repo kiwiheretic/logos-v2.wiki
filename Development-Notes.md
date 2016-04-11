@@ -10,6 +10,21 @@ Other than that the design philosophy pretty much adopts Twisted philosophy for 
 
 In accordance with this there has been no attempt at adding threading (which would only complicate things and make the code harder to debug).  However if plugin authors want to use threading, and feel their plugin needs it to,  say, work around some blocking problem, then the Twisted threading features are available to them.
 
+### Contribution guidelines ###
+
+The best way to get started it to checkout a copy of the source code and run it yourself.  You will need access to an IRC server to test it out.
+
+A "Quick Start" way of understanding this bot would be to understand Twisted IRC bots in general.  Here is a [good introduction](http://newcoder.io/~drafts/networks/part-3/) I found on the net.  Then have a look at the [official IRC Twisted documentation](http://twistedmatrix.com/documents/8.1.0/api/twisted.words.protocols.irc.IRCClient.html)
+
+Any questions regarding this bot, or its documentation, please [open an issue](https://github.com/kiwiheretic/logos-v2/issues) and I will do my best to answer it in a timely manner.
+
+See also [writing plugins.](https://github.com/kiwiheretic/logos-v2/wiki/Writing-Plugins)
+
+### Code review ###
+
+To be written ...
+What actually is a _code review_?  Hmmmmm
+
 ### Why did you use a blocky Django ORM inside Twisted? ###
 
 Basically because I am lazy and I didn't want to make my life unnecessarily hard.  I know this is technically wrong and there is a performance penalty for doing that but the code is so much easier to write, follow and understand
