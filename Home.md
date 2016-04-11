@@ -111,4 +111,3 @@ kiwiheretic (at) myself (dot) com
 * [Administering Users (shell)](https://github.com/kiwiheretic/logos-v2/wiki/Administering-users-from-shell)
 * [Administering Users (IRC)](https://github.com/kiwiheretic/logos-v2/wiki/Adminstering-Users-(IRC))
 * [Administering Plugins](https://github.com/kiwiheretic/logos-v2/wiki/Administering-Plugins)
-* [Logos Code Walkthrough](https://github.com/kiwiheretic/logos-v2/wiki/Structure-of-Logos-Code-Base)
