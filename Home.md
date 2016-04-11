@@ -20,22 +20,25 @@ Here is a summary of the options:
 * -s or --server excepts parameters in the following format.
 The parameter may simply be a server name like 'irc.rizon.net'
 Alternatively it is a series of key:value pairs separated by / characters.  
-The current keys are:  network, port, control, nick, and nickserv.  Examples would be "-s network:irc.rizon.net/port:6667/nick:myBot/nickserv:mypassword".  The network key name is optional and may be ommitted.  For instance "-s irc.rizon.net/port:6667/nick:myBot/nickserv:mypassword". The only required option is the network name.  All parameters on for this argument override the parameters specified by other command line options (eg: -port ).   
-* -s &lt;IRC-Server-Name&gt; or --server, specify the IRC server host name to connect to.  *(Recently added the ability to specify port number, ie: -s irc.server.net:6668, thus deprecating the --port option.  Also you can specify -s multiple times to connect to multiple IRC servers.  However you cannot currently specify different nicks, ie: different -n options,  for different IRC servers.)*
-* --port &lt;IRC Port&gt; if the bot is connecting to the IRC server on a port other than 6667.  *(deprecated)*
-* -n &lt;IRC Nickname&gt; or --nickname, specify the IRC nickname that the bot should use.
-* -p &lt;NickServ Password&gt; or --nick-password, the NickServ password if the bot nick is registered.
-* --engine-room &lt;#EngineRoom&gt; , the IRC room that to initially connect to.
+The current keys are:  network, port, control, nick, and nickserv.  Examples would be "-s network:irc.rizon.net/port:6667/nick:myBot/nickserv:mypassword".  The network key name is optional and may be ommitted.  For instance "-s irc.rizon.net/port:6667/nick:myBot/nickserv:mypassword". The only required option is the network name.  All parameters on for this argument override the parameters specified by other command line options (eg: -port ).  This is really the replacement for all deprecated options listed below.  
+* __(deprecated)__ -s &lt;IRC-Server-Name&gt; or --server, specify the IRC server host name to connect to.  *(Recently added the ability to specify port number, ie: -s irc.server.net:6668, thus deprecating the --port option.  Also you can specify -s multiple times to connect to multiple IRC servers.  However you cannot currently specify different nicks, ie: different -n options,  for different IRC servers.)*
+* __(deprecated)__ --port &lt;IRC Port&gt; if the bot is connecting to the IRC server on a port other than 6667.  *(deprecated)*
+* __(deprecated)__ -n &lt;IRC Nickname&gt; or --nickname, specify the IRC nickname that the bot should use.
+* __(deprecated)__ -p &lt;NickServ Password&gt; or --nick-password, the NickServ password if the bot nick is registered.
+* __(deprecated)__ --engine-room &lt;#EngineRoom&gt; , the IRC room that to initially connect to.
 * --room-key &lt;Key&gt; , If the Engine Room has an IRC password to join it.
 * --startup-script &lt;path/to/script&gt; , Used to execute a script of IRC commands (in RFC1459 format) when the bot starts up.  (You probably don't need this.)
 * --monitor-idle-times , Used to allow the bot to monitor idle times of nicks in room by issuing successive /WHOIS commands.
 
-(**Note:** _We no longer need a bot password option, to access bot services, passed on the command line and it is no longer used.  You should now create an admin user using the [manage.py shell commands](https://github.com/kiwiheretic/logos-v2/wiki/Administering-users-from-shell)_ )
   
 To see all options type the following:
 ```
 $ python manage.py run_bot --help
 ```
+
+## creating admin user ##
+
+You should create a bot_admin user using the [manage.py shell commands](https://github.com/kiwiheretic/logos-v2/wiki/Administering-users-from-shell)_ )
 
 ### Running the Web Application ###
 
@@ -97,19 +100,6 @@ $ python manage.py test
 
 To be written .... (really, not that complicated though. The [README.md](https://github.com/kiwiheretic/logos-v2/blob/master/README.md) file is currently the best place to start.)
 
-### Contribution guidelines ###
-
-The best way to get started it to checkout a copy of the source code and run it yourself.  You will need access to an IRC server to test it out.
-
-A "Quick Start" way of understanding this bot would be to understand Twisted IRC bots in general.  Here is a [good introduction](http://newcoder.io/~drafts/networks/part-3/) I found on the net.  Then have a look at the [official IRC Twisted documentation](http://twistedmatrix.com/documents/8.1.0/api/twisted.words.protocols.irc.IRCClient.html)
-
-Any questions regarding this bot, or its documentation, please [open an issue](https://github.com/kiwiheretic/logos-v2/issues) and I will do my best to answer it in a timely manner.
-
-See also [writing plugins.](https://github.com/kiwiheretic/logos-v2/wiki/Writing-Plugins)
-
-### Code review ###
-
-To be written ...
 ### Who do I talk to? ###
 
 * Repo owner or admin
