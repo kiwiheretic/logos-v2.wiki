@@ -1,0 +1,60 @@
+## Introduction ##
+
+This is where I add any development notes.  Such information such as how to use and extend this bot can be found here.  Note that any relevant documentation, that is available elsewhere, is hyper-linked into this document and should be used to supplement content in this wiki.
+
+## Design Philosophy ##
+
+The design philosophy is basically "keep it simple and straightforward".  Does the world really need another monster bot like Supybot or Limnoria developed on custom built frameworks?  Whilst I acknowledge that there are sometimes valid reasons to "reinvent the wheel" this project tries not to do it gratuitously.
+
+Other than that the design philosophy pretty much adopts Twisted philosophy for event driven programming and Django for ORM (Object Relational Mapping) and database management.  Their frameworks are _tried and true_ and so I decided I didn't need to make all my own mistakes trying to figure out how to achieve the work they have already accomplished.  
+
+In accordance with this there has been no attempt at adding threading (which would only complicate things and make the code harder to debug).  However if plugin authors want to use threading, and feel their plugin needs it to,  say, work around some blocking problem, then the Twisted threading features are available to them.
+
+### Why did you use a blocky Django ORM inside Twisted? ###
+
+Basically because I am lazy and I didn't want to make my life unnecessarily hard.  I know this is technically wrong and there is a performance penalty for doing that but the code is so much easier to write, follow and understand
+if I don't try and make everything asynchronous.  In my book, code readability counts!!  In practice, IRC networks are
+so laggy they dwarf any small amount of performance losses caused by ORM blocking calls. 
+
+### Will this project eventually support Python 3? ###
+
+Possibly, this is a long term goal to port this bot to Python 3.  However Twisted is not currently supported by Python 3 so usage of Twisted libraries could not be carried over.  Twisted has a [road map](https://twistedmatrix.com/trac/wiki/Plan/Python3) to support Python 3 themselves so
+maybe if I wait long enough maybe this problem will go away. There is not much in the way of Asynchronous Networking libraries currently supported by Python 3.  Have been looking at the possibility of using [Asyncio Library] (https://docs.python.org/3/library/asyncio.html) but this needs a fair amount of work to change over.
+
+### Writing tests ###
+
+Writing test cases is pretty much based on python 2.7 [unittest](https://docs.python.org/2/library/unittest.html) testing.  The key difference is that you subclass your test from _LogosTestCase_ rather than _unittest.TestCase_.  Tests can be invoked from the Django system by typing:
+```
+python manage.py test
+```
+Other [Django testing documentation](https://docs.djangoproject.com/en/1.7/topics/testing/) may be useful also.  I plan on having a better write up here soon. Here is my [sample test for the bible plugin](https://github.com/kiwiheretic/logos-v2/blob/master/plugins/bible/tests.py) for the plugin system. Basically any python file that begins with _test_ will be invoked by the Django testing framework.  If writing a new bot plugin then its a good idea to put the test file in the same folder as the plugin.py file.
+
+### My rant about tests ###
+
+Still trying to figure out what constitutes a good test given the unpredictability and potential laggyness of IRC servers in general.  The amount of confusion caused by netsplits and the fact that not all IRC servers behave the same way (notably Undernet servers).
+
+After looking at writing tests at the protocol level I was dumbfounded by the sheer effort there is in in trying to get Twisted tests to work at that level.  The biggest problem was timers and they were not just in my own code.  In my own code I use "anti flood" timers, to stop all the responses from plugins flooding a room.  This in itself has made it impossible for me to use the Twisted testing framework at that level. I've had no recourse but to throw my hands up in defeat.  
+
+### Possible answer to rant ###
+
+I may be able to test at protocol level using something like this:
+
+```python
+    def test_makeConnection(self):
+        """
+        Test that the client and server protocol both have makeConnection
+        invoked on them by loopbackAsync.
+        """
+        class TestProtocol(Protocol):
+            transport = None
+            def makeConnection(self, transport):
+                self.transport = transport
+
+        server = TestProtocol()
+        client = TestProtocol()
+        loopback.loopbackAsync(server, client)
+        self.failIfEqual(client.transport, None)
+        self.failIfEqual(server.transport, None)
+```
+
+Taken from [this post](http://www.math.uiuc.edu/~gfrancis/illimath/windows/aszgard_mini/pylibs/twisted/test/test_loopback.py).  The only trick here is that I think the loopback process continues until loseConnection(...) is called.  So a mock IRC server would have to be used to produce the tests.  Looks like there is the beginnings of an IRC server in Twisted python [in this post](http://stackoverflow.com/questions/3141451/good-example-of-twisted-irc-server).
