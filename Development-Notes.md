@@ -31,6 +31,14 @@ Basically because I am lazy and I didn't want to make my life unnecessarily hard
 if I don't try and make everything asynchronous.  In my book, code readability counts!!  In practice, IRC networks are
 so laggy they dwarf any small amount of performance losses caused by ORM blocking calls. 
 
+### Why didn't you use threading for plugins? ###
+
+I haven't ruled out threading for plugins but threads come at a cost.  Basically, RAM, and I'm developing on a 512Mb Ram VPS at the moment.  I figured the most conservative estimate for the number of threads will be the number of active plugins multiplied by the number of active networks.  (Network instances don't share plugins.  The reasoning there is to try and isolate a plugin failure causing the bot to fail in several IRC networks.)
+
+I don't think there is any advantage to having a thread pool as that would only cause more potential failure points.  (One rogue plugin could stall all available threads causing the entire bot to crash!)  Therefore it would be best to statically assign each plugin to a separate thread.
+
+Probably not too much work but it will necessitate me putting mutexes around the input and output queues and hopefully not creating deadlocks. I would probably implement this as a conditional command line flag which can be turned on or off.  Something like **--threads** . 
+
 ### Will this project eventually support Python 3? ###
 
 Possibly, this is a long term goal to port this bot to Python 3.  However Twisted is not currently supported by Python 3 so usage of Twisted libraries could not be carried over.  Twisted has a [road map](https://twistedmatrix.com/trac/wiki/Plan/Python3) to support Python 3 themselves so
