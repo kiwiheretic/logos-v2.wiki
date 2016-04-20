@@ -1,6 +1,6 @@
 ## How to write plugins for the IRC bot ##
 
-Use the [sample plugin](https://github.com/kiwiheretic/logos-v2/blob/master/plugins/sample/plugin.py) as a template.   Uncomment the following line in the source otherwise the plugin will not load:
+~~Use the [sample plugin](https://github.com/kiwiheretic/logos-v2/blob/master/plugins/sample/plugin.py) as a template.~~  (Updating codebase.  The weather plugin or urlcatcher plugin will be next tutorial plugins.)   Uncomment the following line in the source otherwise the plugin will not load:
 ```python
 #plugin = ('sample', 'My Bot Plugin')
 ```
