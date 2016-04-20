@@ -28,6 +28,7 @@ The current keys are:  network, port, control, nick, and nickserv.  Examples wou
 * __(deprecated)__ --engine-room &lt;#EngineRoom&gt; , the IRC room that to initially connect to.
 * --room-key &lt;Key&gt; , If the Engine Room has an IRC password to join it.
 * --startup-script &lt;path/to/script&gt; , Used to execute a script of IRC commands (in RFC1459 format) when the bot starts up.  (You probably don't need this.)
+* --no-services , Prevents authentication with NickServ for networks that don't have it.  I might rename this to --no-nickserv in future versions.
 * --monitor-idle-times , Used to allow the bot to monitor idle times of nicks in room by issuing successive /WHOIS commands.
 
   
