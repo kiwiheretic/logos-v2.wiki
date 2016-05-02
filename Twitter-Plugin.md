@@ -4,16 +4,10 @@
 
 ## Configuration ##
 
-The new twitter plugin requires a bit of set up.  You need to supply some twitter information in the form of a json file (called secrets.json) which lives in the same folder as the twitter plugin (plugins\twitter).  There is a secrets-dist.json file that you can, and should, use as a template.  Here is a sample secrets.json file.  (This actually has invalid contents so don't use this.  I'll explain how to generate your own.)
+~~The new twitter plugin requires a bit of set up.  You need to supply some twitter information in the form of a json file (called secrets.json) which lives in the same folder as the twitter plugin (plugins\twitter).  There is a secrets-dist.json file that you can, and should, use as a template.  Here is a sample secrets.json file.  (This actually has invalid contents so don't use this.  I'll explain how to generate your own.)~~
+Entering keys is now performed via the web interface. After logging on to the web app select **Administration** -> **plugins**.  Scroll down and find the Twitter Plugin and click the **site settings** link.  There enter your keys and save.  (Better instructions coming soon, or whenever I get around to it :-P ).
 
-```
-{"consumer_key": "JHzzZA.....dfVV",
-"consumer_secret":"TqsPhye.....rHgBTJ",
-"access_token":"11115......rzI",
-"token_secret":"uD2ss....pMmtA"}
-```
-
-You need to change all these values.  To get these values you need to go to https://apps.twitter.com/ and login with your twitter account and create your own.  Click on the **Create New App** button and fill in some details.  none of these details on this page matter for the twitter plugin but are required for your twitter account.  After submitting this page you need to click on the **Keys and Access Tokens** tab, scroll to the bottom and click on **Create my access token** button.  This should give you all the information you need to cut and paste into your secrets.json file.
+You need four keys (passwords) from twitter to use this plugin.  These are the **consumer key**, **consumer_secret**, **access token** and **token secret**.  To get these values you need to go to https://apps.twitter.com/ and login with your twitter account and create your own.  Click on the **Create New App** button and fill in some details.  none of these details on this page matter for the twitter plugin but are required for your twitter account.  After submitting this page you need to click on the **Keys and Access Tokens** tab, scroll to the bottom and click on **Create my access token** button.  This should give you all the information you need to cut and paste into your secrets.json file.
 
 
 ## Commands ##
@@ -22,7 +16,7 @@ You need the 'twitter_op', 'room_admin' or 'net_admin' permission to use most of
 
 Remember to enable this plugin with:
 
-**!net enable plugin twitter**  
+**!activate plugin twitter**  
 **!enable plugin &lt;room&gt; twitter**  
 
 To set how often new tweets are polled use the following:  
