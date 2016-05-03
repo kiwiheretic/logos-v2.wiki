@@ -73,14 +73,6 @@ Replace the parameters map with your path to the logos project on your system wi
 
 ### Package Dependencies ###
 
-Currently ...
-  * Twisted 14.0
-  * Django 1.7
-  * Python 2.7 (Doesn't yet work on Python 3!!)
-  * django-registration-redux 1.1
-  * psutil 2.1.3
-  * zope.interface 4.1.1
-
 See the [requirements.txt](https://github.com/kiwiheretic/logos-v2/blob/master/requirements.txt) file in the source tree for most up to date information.
 
 
