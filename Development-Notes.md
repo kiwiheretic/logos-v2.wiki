@@ -10,6 +10,27 @@ Other than that the design philosophy pretty much adopts Twisted philosophy for 
 
 In accordance with this there has been no attempt at adding threading (which would only complicate things and make the code harder to debug).  However if plugin authors want to use threading, and feel their plugin needs it to,  say, work around some blocking problem, then the Twisted threading features are available to them.
 
+### Why not threads? ###
+
+I haven't ruled out threading for plugins but threads come at a cost.  Basically, RAM, and I'm developing on a 512Mb Ram VPS at the moment.  I figured the most conservative estimate for the number of threads will be the number of active plugins multiplied by the number of active networks.  (Network instances don't share plugins.  The reasoning there is to try and isolate a plugin failure causing the bot to fail in several IRC networks.)
+
+I don't think there is any advantage to having a thread pool as that would only cause more potential failure points.  (One rogue plugin could stall all available threads causing the entire bot to crash!)  Therefore it would be best to statically assign each plugin to a separate thread.
+
+Probably not too much work but it will necessitate me putting mutexes around the input and output queues and hopefully not creating deadlocks. I would probably implement this as a conditional command line flag which can be turned on or off.  Something like **--threads** . 
+
+I looked at adding threads and even had a go at partially implementing.  
+The only read advantage of threads for the plugin system is that it mitigates
+the effect of blocking code and handles exceptions slightly better.  It didn't really
+make sense to allocate more than one thread per plugin (or network-plugin) because 
+if a service stalled, perhaps due to a online service going down, then throwing more 
+threads at the problem achieves nothing and wastes ram. 
+
+The more practical problem is that threads stalls the bot from exiting properly (even with Ctrl-C) and
+this was a major pain.  Even checking that all the threads were exiting properly still stalled
+an orderly shutdown.  I am wondering if python 2.7 imports of some python libraries are simply not thread safe
+and even though the threads all exit some resource is just simply not "letting go".  Therefore a gradual move to
+python 3 and AsyncIO may be the real answer to these problems.
+
 ### Contribution guidelines ###
 
 The best way to get started it to checkout a copy of the source code and run it yourself.  You will need access to an IRC server to test it out.
@@ -30,14 +51,6 @@ What actually is a _code review_?  Hmmmmm
 Basically because I am lazy and I didn't want to make my life unnecessarily hard.  I know this is technically wrong and there is a performance penalty for doing that but the code is so much easier to write, follow and understand
 if I don't try and make everything asynchronous.  In my book, code readability counts!!  In practice, IRC networks are
 so laggy they dwarf any small amount of performance losses caused by ORM blocking calls. 
-
-### Why didn't you use threading for plugins? ###
-
-I haven't ruled out threading for plugins but threads come at a cost.  Basically, RAM, and I'm developing on a 512Mb Ram VPS at the moment.  I figured the most conservative estimate for the number of threads will be the number of active plugins multiplied by the number of active networks.  (Network instances don't share plugins.  The reasoning there is to try and isolate a plugin failure causing the bot to fail in several IRC networks.)
-
-I don't think there is any advantage to having a thread pool as that would only cause more potential failure points.  (One rogue plugin could stall all available threads causing the entire bot to crash!)  Therefore it would be best to statically assign each plugin to a separate thread.
-
-Probably not too much work but it will necessitate me putting mutexes around the input and output queues and hopefully not creating deadlocks. I would probably implement this as a conditional command line flag which can be turned on or off.  Something like **--threads** . 
 
 ### Will this project eventually support Python 3? ###
 
