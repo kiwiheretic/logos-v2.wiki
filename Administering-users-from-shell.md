@@ -4,12 +4,12 @@
 
 It is now possible to set up individual users with very specific permissions (thanks to [Django Guardian](https://django-guardian.readthedocs.org/en/v1.2/) permission system).
 
-First you will need to add your own nick as user replacing &lt;username&gt;, &lt;email&gt; and &lt;password&gt; with the appropriate information.
+First you will need to add your own nick as user replacing &lt;username&gt;, &lt;email&gt; and &lt;password&gt; with the appropriate information.  Then set yourself as superuser.
 ```
 $ python manage.py admin adduser <username> <email> <password>
-$ python manage.py admin assignperm <network> '#' <username> bot_admin
+$ python manage.py admin setsuperuser <username>
 ```
-(The '#' indicates that this command refers to the whole network, not just any room.)  Now when you login you type on IRC network (preferrable in private window to the bot) something like the following:
+Now when you login you type on IRC network (preferrable in private window to the bot) something like the following:
 ```
 /nick <username>
 !login <password>
