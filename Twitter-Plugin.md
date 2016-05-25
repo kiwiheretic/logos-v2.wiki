@@ -1,6 +1,7 @@
 ## Preamble ##
 
-
+This twitter plugin has just had something of a rewrite (on 25th May, 2016). 
+Mainly to allow the fetching of tweets to be performed in a cron job. (See section on cron job setup).
 
 ## Configuration ##
 
@@ -9,6 +10,18 @@
 You need four keys (passwords) from twitter to use this plugin.  These are the **consumer key**, **consumer_secret**, **access token** and **token secret**.  To get these values you need to go to https://apps.twitter.com/ and login with your twitter account and create your own.  Click on the **Create New App** button and fill in some details.  none of these details on this page matter for the twitter plugin but are required for your twitter account.  After submitting this page you need to click on the **Keys and Access Tokens** tab, scroll to the bottom and click on **Create my access token** button.  This should give you all the information you need to cut and paste into your secrets.json file.
 
 Entering keys is now performed via the web interface. After logging on to the web app select **Administration** -> **plugins**.  Scroll down and find the Twitter Plugin and click the **site settings** link.  There enter your keys and save.  (Better instructions coming soon, or whenever I get around to it :-P ).
+
+## cron job setup ##
+
+To do this is simple.  Just create a bash script something like:
+
+```
+#!/bin/bash
+source ~/venv/logos/bin/activate
+python manage.py pull_tweets
+```
+
+and then just run that from a cron.
 
 ## Commands ##
 
@@ -27,6 +40,15 @@ Needs 'net_admin' permission.  (Might change this in future.)  Sets the timer on
 **!set &lt;#room&gt; twitter display limit &lt;count&gt;**
 
 Needs 'twitter_op', 'room_admin', or 'net_admin' permissions.  Sets the numbers of tweets to display in a room each time the twitter timer expires.
+
+## Follows ##
+
+Follows are something different from the conventional twitter follow.
+They are not anything to do with who you are following on twitter.  This is because of the
+prevailing twitter culture of "follow me back and I will follow you" regardless
+of whether you think they have something interesting to say or not.  Instead the follows here
+are more like subscribed feeds that are kept in a separate database.  Therefore you only 
+need to follow those tweets you are generally interested in.
 
 **!add follow #channel @twitter_handle_to_follow**  
 
