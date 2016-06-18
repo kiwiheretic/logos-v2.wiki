@@ -37,7 +37,7 @@ python 3 and AsyncIO may be the real answer to these problems.
 
 ### Threads don't solve everything ###
 
-Threads don't help ,uch with cpu bound tasks.  I found this to be the case with the symbolics plugin. It created excessive blocking to the bot.  So I moved this code to a separate Twisted UDP server run as a Django management task.  The plugin now simply acts as a UDP client to the symbolics UDP server running as a seperate process.
+Threads don't help much with cpu bound tasks.  I found this to be the case with the symbolics plugin. It created excessive blocking to the bot.  So I moved this code to a separate Twisted UDP server run as a Django management task.  The plugin now simply acts as a UDP client to the symbolics UDP server running as a seperate process.
 
 ### Contribution guidelines ###
 
