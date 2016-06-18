@@ -10,6 +10,10 @@ Other than that the design philosophy pretty much adopts Twisted philosophy for 
 
 In accordance with this there has been no attempt at adding threading (which would only complicate things and make the code harder to debug).  However if plugin authors want to use threading, and feel their plugin needs it to,  say, work around some blocking problem, then the Twisted threading features are available to them.
 
+### Cron Jobs ###
+
+One of the things I have recently discovered is that web services requests seems to not only momentarily block the bot, they also seem to cause it to permanently slow down until restarted.  I dont really understand why this is happening or not properly.  However, moving these web requests to a django management task run by a periodic cron scheduler seems to have solved this problem (or at least moved the problem to a place where it doesn't matter).
+
 ### Why not threads? ###
 
 I haven't ruled out threading for plugins but threads come at a cost.  Basically, RAM, and I'm developing on a 512Mb Ram VPS at the moment.  I figured the most conservative estimate for the number of threads will be the number of active plugins multiplied by the number of active networks.  (Network instances don't share plugins.  The reasoning there is to try and isolate a plugin failure causing the bot to fail in several IRC networks.)
@@ -30,6 +34,10 @@ this was a major pain.  Even checking that all the threads were exiting properly
 an orderly shutdown.  I am wondering if python 2.7 imports of some python libraries are simply not thread safe
 and even though the threads all exit some resource is just simply not "letting go".  Therefore a gradual move to
 python 3 and AsyncIO may be the real answer to these problems.
+
+### Threads don't solve everything ###
+
+Threads don't help ,uch with cpu bound tasks.  I found this to be the case with the symbolics plugin. It created excessive blocking to the bot.  So I moved this code to a separate Twisted UDP server run as a Django management task.  The plugin now simply acts as a UDP client to the symbolics UDP server running as a seperate process.
 
 ### Contribution guidelines ###
 
