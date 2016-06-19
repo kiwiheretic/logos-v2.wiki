@@ -9,6 +9,15 @@ $ python manage.py notes initdb
 ```
 
 This command is idempotent.
+
+Also the following needs to run as a cron job:
+
+```bash
+$ python manage.py update_index
+```
+
+otherwise "search notes" will not work.
+
 ### Commands ###
 NoteServ is a note service accessible from the web application
 or by IRC commands to the bot.  Currently this is documenting just the IRC interface.  To see documentation for the web interface visit my [wordpress site](https://biblebot.wordpress.com/cloud-notes/).
