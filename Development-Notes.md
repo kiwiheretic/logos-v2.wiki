@@ -39,6 +39,19 @@ python 3 and AsyncIO may be the real answer to these problems.
 
 Threads don't help much with cpu bound tasks.  I found this to be the case with the symbolics plugin. It created excessive blocking to the bot.  So I moved this code to a separate Twisted UDP server run as a Django management task.  The plugin now simply acts as a UDP client to the symbolics UDP server running as a seperate process.
 
+### Why not use Celery for asynchronous tasks? ###
+
+I had a look at Celery and ran into a number of problems.  One was its comparatively 
+large memory footprint.  Secondly the Celery server wouldn't terminate nicely with SIGTERM
+but only with SIGKILL.  I didn't want to use anything this unstable in my project.  Thirdly
+the Celery project only offers support through StackExchange which is a platform that is not free speech but
+is designed, by their own admission, to suppress discussion.  Therefore I considered not a good fit for this
+project.
+
+Hence I decided to simply use my own UDP server to handle messages and if I need
+to send responses I might eventually use redis or memcached myself.  Actually I currently lean towards using the Django 
+key-value caching store in a backend agnostic fashion (if I need such a solution).
+
 ### Contribution guidelines ###
 
 The best way to get started it to checkout a copy of the source code and run it yourself.  You will need access to an IRC server to test it out.
