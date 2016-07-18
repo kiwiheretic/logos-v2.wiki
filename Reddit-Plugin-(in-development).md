@@ -1,3 +1,18 @@
+### Setup ###
+
+In order to retrieve comments from reddit the _reddit_background_ server needs to be running.  (This takes too long to perform in a foreground request/response process).  To run:
+
+```bash
+$ python manage.py reddit_background
+```
+
+or usually run with screen as : 
+```bash
+$ screen -d -m python manage.py reddit_background
+```
+
+(Be sure to have your virtualenv activated before running these commands.)
+
 ### Commands ###
 
 To add a subreddit as a feed:
