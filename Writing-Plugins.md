@@ -337,7 +337,7 @@ You can define your own database tables using the [Django models conventions](ht
 
 ### Saving option data to database ###
 
-Sometimes you only want to save option data for your plugin and usually its overkill to create separate database tables for this.  For storing information that is room independent then you can use **set_global_option** or **get_global_option**.  If you envisage having different settings for different rooms then you can use **get_room_option** and **set_room_option**.  Here is a synopsis of what these methods look like and examples of their use.
+Sometimes you only want to save option data for your plugin and usually its overkill to create separate database tables for this.  For storing information that is room independent then you can use **set_global_option** or **get_global_option**.  If you envisage having different settings for different rooms then you can use **get_room_option** and **set_room_option**.  There is also **set_user_option** and **get_user_option** for storing information against logged in users. (TODO: Document these methods also).  Here is a synopsis of what these methods look like and examples of their use.
 
 ```python
 def set_global_option(option, value):
@@ -425,7 +425,7 @@ defines your plugin.  The first word in the parenthesis (shown in this example a
 If the name of your plugin was "my_plugin" and the name of your test room was #my-test-room this would be:
 
 ```
-!net enable plugin my_plugin
+!activate plugin my_plugin
 !enable plugin #my-test-room my_plugin
 ```
 
