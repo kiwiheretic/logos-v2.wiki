@@ -42,11 +42,23 @@ You should create a bot_admin user using the [manage.py shell commands](https://
 
 ### Running the Web Application ###
 
-For development its simply:
+*TODO: This section is due for a rewrite*
 
-$ python manage.py runserver
+To just try out the webserver it is sufficient to run:
+```
+$ python manage.py runserver 0.0.0.0:8000
+```
+and then point your web browser to your servers ip address and port 8000.
 
-I run the web application on my production webserver using uWSGI.  My setup is as follows:
+I run the web application on my production webserver using uWSGI.  I have a setup (shown below) for running with a proper webserver like nginx or anything with proxy capability.  However, I also now have a bash script (in dev branch) which you can run which pretty much does all this anyway.
+
+```
+$ bash_scripts/run_uwsgi_web_app.sh /path/to/virtualenv
+```
+
+This will start up the uwsgi webserver and create any needed directories.
+
+For historical reasons my previous setup is as follows:
 
 ```bash
 #!/bin/bash
