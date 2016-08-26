@@ -56,7 +56,7 @@ I run the web application on my production webserver using uWSGI.  I have a setu
 $ bash_scripts/run_uwsgi_web_app.sh /path/to/virtualenv
 ```
 
-This will start up the uwsgi webserver and create any needed directories.
+The virtual environment is the one that was created from the README.md instructions.  Running this script will start up the uwsgi webserver and create any needed directories.
 
 For historical reasons my previous setup is as follows:
 
