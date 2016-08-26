@@ -98,8 +98,7 @@ $ python manage.py test
 
 * Fails to work properly on Undernet servers if bot nickname is greater than 12 characters.  The Undernet server silently truncates the name causing a whole lot of Twisted IRC events to not fire.
 
-* The bot leaks lots of memory after running for awhile.  This happens if _DEBUG = True_ is set in logos/settings.py file.  Here is the [reason it happens](https://docs.djangoproject.com/en/dev/faq/models/#why-is-django-leaking-memory).  Change it to _False_ to fix.
-
+* The bot leaks lots of memory after running for awhile.  This happens if _DEBUG = True_ is set in logos/settings.py file.  Here is the [reason it happens](https://docs.djangoproject.com/en/dev/faq/models/#why-is-django-leaking-memory).  Change it to _False_ to fix. **(AFAIK: I don't this still happens since the bot was upgraded to Django 1.8)**
 ### Deployment instructions ###
 
 To be written .... (really, not that complicated though. The [README.md](https://github.com/kiwiheretic/logos-v2/blob/master/README.md) file is currently the best place to start.)
