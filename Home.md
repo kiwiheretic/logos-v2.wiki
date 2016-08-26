@@ -4,7 +4,7 @@ Welcome to the logos-v2 wiki!
 
 The original purpose of this project was to build a viable alternative to the CancelBot biblebot plugin but without its reliance on XChat.  Since then it has become more modular and the bible bot is simply one of its plugins.  In fact now it is a useful starting point for any IRC bot project without the steep learning curve of Supybot or Limnoria.
 
-Note that whilst this project also includes the beginnings of a web project that this is completely optional.  All configuration can be performed from either the command line or from commands issued to the bot from a connected IRC network.
+Note that whilst this project also includes the beginnings of a web project that this is completely optional.  All configuration can be performed from either the shell command line or from commands issued to the bot from a connected IRC network.
 
 I have now moved [development notes](https://github.com/kiwiheretic/logos-v2/wiki/Development-Notes) to its own page.  This is part of my initiative to make the first page of this wiki as relevant as possible to new users.  This work is still ongoing.
 
