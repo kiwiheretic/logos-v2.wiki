@@ -69,7 +69,7 @@ uwsgi --chdir=/home/splat/logos-v2-chatopia \
     --module=logos.wsgi:application \
     --env DJANGO_SETTINGS_MODULE=logos.settings \
     --master --pidfile=/tmp/logos.chatopia.net.pid \
-    --http-socket=127.0.0.1:9299 \
+    --socket=127.0.0.1:8001 \
     --processes=2 \
     --static-map /static=/home/splat/logos-v2-chatopia/assets \
     --chmod-socket=666 \
@@ -82,6 +82,38 @@ uwsgi --chdir=/home/splat/logos-v2-chatopia \
 
 Replace the parameters map with your path to the logos project on your system with /assets appended to it.
 
+A sample nginx setup for uwsgi is:
+
+```
+upstream logos2 {
+    server 127.0.0.1:8001;
+}
+
+# configuration of the server
+server {
+    # the port your site will be served on
+    listen      80;
+    # the domain name it will serve for
+    server_name thebot.heretical-web.xyz thebot.kiwiheretic.com; # substitute your machine's IP address or FQDN
+    charset     utf-8;
+
+    sendfile on;
+    # max upload size
+    client_max_body_size 75M;   # adjust to taste
+    keepalive_timeout 0;
+
+
+    # Finally, send all non-media requests to the Django server.
+    location / {
+        uwsgi_pass logos2;
+        include uwsgi_params;
+    }
+}
+
+```
+
+**IMPORTANT:**  Make sure your put any domain names in "allowed_hosts.txt".  Failure to do so will cause 502 web browser errors.
+ 
 ### Package Dependencies ###
 
 See the [requirements.txt](https://github.com/kiwiheretic/logos-v2/blob/master/requirements.txt) file in the source tree for most up to date information.
