@@ -75,12 +75,12 @@ This [sqlite3 backup advice](http://stackoverflow.com/questions/25675314/how-to-
 If using sqlite3 database I would say very little at this stage.  Basically all that is needed (and this is taken from the README file) is:
 
 ```bash
-$ python manage.py syncdb
-$ python manage.py syncdb --database=bibles
-$ python manage.py syncdb --database=settings
-$ python manage.py syncdb --database=game-data
+$ python manage.py migrate
+$ python manage.py migrate --database=bibles
+$ python manage.py migrate --database=settings
+$ python manage.py migrate --database=game-data
 $ python manage.py loaddata --database=game-data scriptures.json
-$ python manage.py import
+$ python manage.py bible --import
 ```
 
 **Note:** The import command can take quite a long time to run.

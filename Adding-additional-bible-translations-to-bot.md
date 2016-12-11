@@ -1,3 +1,12 @@
+### Listing loaded translations
+
+To see all translations currently loaded into database:
+```
+python manage.py bible --list-translations
+```
+
+### Adding new translations
+
 The translations need to be in CancelBot format (I kind of called it that but this format is explained below) and placed into the bibles/ folder.  The folder name, containing all the translations files should be the translation abbreviation that will be used to select this particular version from IRC.  For example:
 
 ```
@@ -106,7 +115,7 @@ The first number is the chapter, followed by a colon, and then the verse, a spac
 Once you have all this set up then, from the command line, and within the top folder (the same folder containing manage.py) run the following command.
 
 ```
-python manage.py import
+python manage.py bible --import
 ```
 
 This command may take some time to finish.  Good time to take a break and make a cup of coffee. ;-)

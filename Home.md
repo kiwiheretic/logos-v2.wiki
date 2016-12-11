@@ -24,7 +24,7 @@ The current keys are:  network, port, control, nick, and nickserv.  Examples wou
 * __(deprecated)__ --port &lt;IRC Port&gt; if the bot is connecting to the IRC server on a port other than 6667.  (Use the -s option with port instead).
 * __(deprecated)__ -n &lt;IRC Nickname&gt; or --nickname, specify the IRC nickname that the bot should use.  (Use the -s option with nickname instead).
 * __(deprecated)__ -p &lt;NickServ Password&gt; or --nick-password, the NickServ password if the bot nick is registered.   (Use the -s option with NickServ password instead).
-* __(deprecated)__ --engine-room &lt;#EngineRoom&gt; , the IRC room that to initially connect to.  (Use the -s option with engineroom instead).
+* __(deprecated)__ --engine-room &lt;#EngineRoom&gt; , the IRC room that to initially connect to.  (Use the -s option with 'control' keyword instead).
 * --room-key &lt;Key&gt; , If the Engine Room has an IRC password to join it.
 * --startup-script &lt;path/to/script&gt; , Used to execute a script of IRC commands (in RFC1459 format) when the bot starts up.  (You probably don't need this.)
 * --no-services , Prevents authentication with NickServ for networks that don't have it.  I might rename this to --no-nickserv in future versions.
