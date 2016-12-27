@@ -1,5 +1,11 @@
 ### Setup ###
 
+Add the following to the crontab.
+
+```
+0 * * * *           <path to bash_scripts>/manage.sh <path to virtualenv> reddit_maintenance
+```
+
 In order to retrieve comments from reddit the _reddit_background_ server needs to be running.  (This takes too long to perform in a foreground request/response process).  To run:
 
 ```bash
