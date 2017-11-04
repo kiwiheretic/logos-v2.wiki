@@ -15,10 +15,16 @@ Entering keys is now performed via the web interface. After logging on to the we
 
 To do this is simple.  Just create a bash script something like:
 
-```
+```bash
 #!/bin/bash
-source ~/venv/logos/bin/activate
+source /path/to/virtual-environment/bin/activate
 python manage.py pull_tweets
+```
+
+Alternatively you can use *manage.sh*
+
+```bash
+/path/to/logos/bash_scripts/manage.sh /path/to/virtual-environment pull_tweets
 ```
 
 and then just run that from a cron.
